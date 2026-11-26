@@ -100,6 +100,7 @@
   </main>
 
   <script src="conteudos.js"></script>
+  <script src="lead-gate.js"></script>
   <script>
     let activeCategory = "Todos";
     let searchQuery = "";
@@ -133,8 +134,8 @@
 
           const actions = `
             <div class="card-actions">
-              <a href="${item.guiaUrl}" class="btn-primary">Abrir guia</a>
-              ${item.pdfUrl ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Baixar PDF A4</a>` : ""}
+              <button type="button" class="btn-primary" onclick="openContent('${item.id}', 'abrir_guia', '${item.guiaUrl}', false)">Abrir guia</button>
+              ${item.pdfUrl ? `<button type="button" class="btn-secondary" onclick="openContent('${item.id}', 'baixar_pdf', '${item.pdfUrl}', true)">Baixar PDF A4</button>` : ""}
               ${item.repoUrl ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>` : ""}
             </div>
           `;
@@ -193,6 +194,17 @@
         const original = btn.innerText;
         btn.innerText = "Copiado ✓";
         setTimeout(() => { btn.innerText = original; }, 1800);
+      });
+    }
+
+    function openContent(id, acao, targetUrl, newTab) {
+      const item = CONTEUDOS.find((c) => c.id === id);
+      requestGatedAccess({
+        conteudoId: id,
+        conteudoTitulo: item ? item.titulo : id,
+        acao,
+        targetUrl,
+        newTab
       });
     }
 

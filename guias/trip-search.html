@@ -18,7 +18,7 @@
       </a>
       <nav class="nav-links">
         <a href="#instalar">Instalar</a>
-        <a href="../pdfs/Guia-Trip-Search.pdf" target="_blank" rel="noopener noreferrer" class="nav-pill">Baixar PDF A4</a>
+        <button type="button" class="nav-pill" style="background: transparent; cursor: pointer;" onclick="baixarPdfGuia()">Baixar PDF A4</button>
       </nav>
     </div>
   </header>
@@ -39,7 +39,7 @@
       </p>
       <div class="card-actions" style="justify-content: center; margin-top: 24px;">
         <a href="#instalar" class="btn-primary">Instalar agora</a>
-        <a href="../pdfs/Guia-Trip-Search.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">Baixar PDF A4</a>
+        <button type="button" class="btn-secondary" onclick="baixarPdfGuia()">Baixar PDF A4</button>
         <a href="https://github.com/wallaceoliveirapd/trip-search" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
       </div>
     </section>
@@ -321,7 +321,22 @@
     </section>
   </main>
 
+  <script src="../lead-gate.js"></script>
   <script>
+    const GUIA_META = {
+      conteudoId: "trip-search",
+      conteudoTitulo: "Trip Search (decolar-trip)"
+    };
+
+    function baixarPdfGuia() {
+      requestGatedAccess({
+        ...GUIA_META,
+        acao: "baixar_pdf",
+        targetUrl: "../pdfs/Guia-Trip-Search.pdf",
+        newTab: true
+      });
+    }
+
     function switchInstall(mode) {
       ["claude", "npx", "manual"].forEach((id) => {
         const active = id === mode;
@@ -338,6 +353,8 @@
         setTimeout(() => { btn.innerText = original; }, 1800);
       });
     }
+
+    protectGuidePage(GUIA_META);
   </script>
 </body>
 </html>
