@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@uolac1 — Hub de Skills, Guias e Automações</title>
+  <meta name="description" content="Hub oficial de skills, guias práticos e automações com IA por @uolac1." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="dot-accent"></span>
+        <span>@uolac1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#conteudos">Conteúdos</a>
+        <a href="#beneficios">Cupom</a>
+        <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer" class="nav-pill">Instagram ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="eyebrow-pill">
+        <span class="dot-accent"></span>
+        <span>Hub de Conteúdos · IA na prática</span>
+      </div>
+      <h1>
+        Skills, guias e automações.<br />
+        <span>Tudo em um só lugar.</span>
+      </h1>
+      <p>
+        Ferramentas abertas, tutoriais diretos ao ponto e PDFs prontos para você economizar tempo e aplicar IA no dia a dia.
+      </p>
+    </section>
+
+    <!-- CONTEÚDOS -->
+    <section id="conteudos">
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filtrar conteúdos por categoria">
+          <button class="filter-btn active" data-cat="Todos">Todos</button>
+          <button class="filter-btn" data-cat="Skills">Skills</button>
+          <button class="filter-btn" data-cat="Guias">Guias</button>
+          <button class="filter-btn" data-cat="Automações">Automações</button>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Buscar skill ou guia..." aria-label="Buscar conteúdo" />
+        </div>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- BENEFÍCIOS / COMUNIDADE -->
+    <section id="beneficios" class="promo-grid">
+      <div class="promo-card accent-outline">
+        <div>
+          <p class="section-eyebrow">Cupom de desconto</p>
+          <div class="promo-big mono" id="couponCode">HUANFALCAO</div>
+          <p class="promo-text">
+            Até <strong style="color: var(--ink);">R$ 100 de desconto</strong> em hospedagens e pacotes.
+          </p>
+        </div>
+        <div>
+          <button class="btn-primary" onclick="copyText('couponCode', this)">Copiar cupom</button>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div>
+          <p class="section-eyebrow" style="color: var(--muted);">Acompanhe</p>
+          <div class="promo-big">@uolac1</div>
+          <p class="promo-text">
+            Novas skills, guias em PDF e bastidores de automações publicados toda semana no Instagram.
+          </p>
+        </div>
+        <div>
+          <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer" class="btn-secondary">Seguir no Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <span>© 2026 @uolac1 · Projetos independentes e abertos</span>
+      <div style="display: flex; gap: 18px;">
+        <a href="https://github.com/wallaceoliveirapd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="conteudos.js"></script>
+  <script>
+    let activeCategory = "Todos";
+    let searchQuery = "";
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = CONTEUDOS.filter((item) => {
+        const matchCat = activeCategory === "Todos" || item.categoria === activeCategory;
+        const matchQuery =
+          !q ||
+          item.titulo.toLowerCase().includes(q) ||
+          item.descricao.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">Nenhum conteúdo encontrado nessa categoria ainda. Em breve tem novidade por aqui.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isFeatured = item.destaque && activeCategory === "Todos" && !q;
+          const highlightsHtml =
+            isFeatured && item.destaques?.length
+              ? `<ul class="card-highlights">${item.destaques.map((d) => `<li><span>${d}</span></li>`).join("")}</ul>`
+              : "";
+
+          const actions = `
+            <div class="card-actions">
+              <a href="${item.guiaUrl}" class="btn-primary">Abrir guia</a>
+              ${item.pdfUrl ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Baixar PDF A4</a>` : ""}
+              ${item.repoUrl ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>` : ""}
+            </div>
+          `;
+
+          if (isFeatured) {
+            return `
+              <article class="content-card featured">
+                <div>
+                  <div class="card-meta">
+                    <span class="tag"><span class="dot-accent"></span>${item.badge}</span>
+                    <span class="card-date">${item.data}</span>
+                  </div>
+                  <h2 class="card-title">${item.titulo}</h2>
+                  <p class="card-desc">${item.descricao}</p>
+                  ${actions}
+                </div>
+                ${highlightsHtml}
+              </article>
+            `;
+          }
+
+          return `
+            <article class="content-card">
+              <div>
+                <div class="card-meta">
+                  <span class="tag">${item.badge}</span>
+                  <span class="card-date">${item.data}</span>
+                </div>
+                <h2 class="card-title">${item.titulo}</h2>
+                <p class="card-desc">${item.descricao}</p>
+              </div>
+              ${actions}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderCards();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copiado ✓";
+        setTimeout(() => { btn.innerText = original; }, 1800);
+      });
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>

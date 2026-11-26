@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Search (decolar-trip) — Guia Completo · @uolac1</title>
+  <meta name="description" content="Passo a passo para instalar e usar a skill decolar-trip e encontrar voos, hotéis, pacotes e carros com preços reais." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span>←</span>
+        <span class="dot-accent"></span>
+        <span>Hub @uolac1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#instalar">Instalar</a>
+        <a href="../pdfs/Guia-Trip-Search.pdf" target="_blank" rel="noopener noreferrer" class="nav-pill">Baixar PDF A4</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow stack-lg">
+    <!-- HERO -->
+    <section class="hero" style="margin-bottom: 0;">
+      <div class="eyebrow-pill">
+        <span class="dot-accent"></span>
+        <span>Guia Oficial · Skill <code style="color: var(--ink);">decolar-trip</code></span>
+      </div>
+      <h1>
+        Encontre a viagem mais barata.<br />
+        <span>Sem abrir 40 abas.</span>
+      </h1>
+      <p>
+        Uma skill que navega de verdade no navegador, testa datas flexíveis, compara voo, hotel, pacote e carro — e entrega tudo organizado com preços reais e links prontos.
+      </p>
+      <div class="card-actions" style="justify-content: center; margin-top: 24px;">
+        <a href="#instalar" class="btn-primary">Instalar agora</a>
+        <a href="../pdfs/Guia-Trip-Search.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">Baixar PDF A4</a>
+        <a href="https://github.com/wallaceoliveirapd/trip-search" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- VISÃO GERAL -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Visão geral</p>
+        <h2 class="section-title">O que a skill faz por você</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Caça inteligente de datas</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Sem data definida? Ela varre os próximos 12 meses para achar o mês e a semana mais baratos. Com datas fixas, testa alternativas ±1 a ±3 dias e mostra quanto você economiza.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Pacote vs. Separado</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Compara voo + hospedagem comprados separadamente contra o pacote equivalente (já somando impostos e taxas) e mostra o vencedor com economia em R$ e %.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Hotéis e carros por categoria</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Separa o mais barato geral, nota 9+, café da manhã, cancelamento grátis, apartamentos/pousadas e melhor custo-benefício. Em carros, compara categorias, câmbio e retirada no aeroporto.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Preços reais, cupons e pontos</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Nada inventado: todo preço e link vem da página carregada. Também coleta cupons ativos, calcula desconto no Pix e simula abatimento com pontos Passaporte.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO 1: INSTALAÇÃO -->
+    <section id="instalar" class="stack-md" style="scroll-margin-top: 76px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;">
+        <div>
+          <p class="section-eyebrow">Passo 1</p>
+          <h2 class="section-title">Como instalar</h2>
+        </div>
+
+        <div class="filters">
+          <button id="tab-claude" class="filter-btn active" onclick="switchInstall('claude')">Colar no Claude</button>
+          <button id="tab-npx" class="filter-btn" onclick="switchInstall('npx')">Terminal (npx)</button>
+          <button id="tab-manual" class="filter-btn" onclick="switchInstall('manual')">Manual (Git)</button>
+        </div>
+      </div>
+
+      <div class="surface-box" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600;">Pré-requisitos</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            <strong style="color: var(--ink);">Claude Code</strong> (ou agente compatível com skills) + extensão <strong style="color: var(--ink);">Claude in Chrome</strong> conectada (ou navegador embutido).
+          </p>
+        </div>
+        <span class="mono" style="font-size: 11.5px; color: var(--muted);">~/.claude/skills/decolar-trip/</span>
+      </div>
+
+      <!-- Opção 1: Prompt direto no Claude -->
+      <div id="panel-claude" class="white-box stack-sm" style="border-color: var(--accent-ring);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 13px; font-weight: 600;">Jeito mais fácil — copie e cole direto no chat do Claude</span>
+          <button class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="copyText('cmd-claude', this)">Copiar prompt</button>
+        </div>
+        <div id="cmd-claude" class="code-block">Instale pra mim a skill decolar-trip do repositório https://github.com/wallaceoliveirapd/trip-search rodando "npx skills add wallaceoliveirapd/trip-search" (ou copiando a pasta skills/decolar-trip para ~/.claude/skills/decolar-trip/) e me avise quando estiver pronta para usar.</div>
+      </div>
+
+      <!-- Opção 2: NPX -->
+      <div id="panel-npx" class="white-box stack-sm hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 13px; color: var(--muted);">Pelo terminal (npx) — instala direto do GitHub</span>
+          <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="copyText('cmd-npx', this)">Copiar</button>
+        </div>
+        <pre id="cmd-npx" class="code-block mono">npx skills add wallaceoliveirapd/trip-search</pre>
+      </div>
+
+      <!-- Opção 3: Manual -->
+      <div id="panel-manual" class="white-box stack-sm hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 13px; color: var(--muted);">Instalação manual via Git para Claude Code</span>
+          <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="copyText('cmd-manual', this)">Copiar</button>
+        </div>
+        <pre id="cmd-manual" class="code-block mono">git clone https://github.com/wallaceoliveirapd/trip-search.git /tmp/trip-search \
+  &amp;&amp; mkdir -p ~/.claude/skills/decolar-trip \
+  &amp;&amp; cp -r /tmp/trip-search/skills/decolar-trip/* ~/.claude/skills/decolar-trip/ \
+  &amp;&amp; rm -rf /tmp/trip-search</pre>
+      </div>
+
+      <p style="font-size: 12.5px; color: var(--muted);">
+        A skill contém dois arquivos: <code style="color: var(--ink);">SKILL.md</code> (instruções completas de busca) e <code style="color: var(--ink);">aprendizados.md</code> (memória viva que registra novos modais, ajustes de layout e aprendizados a cada uso).
+      </p>
+    </section>
+
+    <!-- PASSO 2: COMO USAR -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 2</p>
+        <h2 class="section-title">Como usar passo a passo</h2>
+      </div>
+
+      <div class="stack-sm">
+        <div class="surface-box step-row">
+          <div class="step-num">1</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Ative a skill no chat</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Digite <code style="color: var(--ink);">/decolar-trip</code> ou peça naturalmente algo como <em>"busca a viagem mais barata para Recife em dezembro"</em>. A skill reconhece o pedido automaticamente.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-box step-row">
+          <div class="step-num">2</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Responda a entrevista rápida</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Antes de abrir o navegador, ela pergunta tudo de uma vez (pulando o que você já informou): origem/destino, datas ou flexibilidade, viajantes, o que buscar (voo, hotel, pacote, carro), orçamento, nota mínima do hotel e se você tem pontos Passaporte.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-box step-row">
+          <div class="step-num">3</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Deixe ela trabalhar em silêncio</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              A skill abre as abas, testa combinações de datas em lote, confere detalhes de bagagem, cancelamento e tarifas — sem poluir o chat com mensagens intermediárias. Só pausa se aparecer algum captcha para você resolver manualmente.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-box step-row">
+          <div class="step-num">4</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Receba o relatório completo com links reais</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Você recebe o resumo da melhor combinação, tabelas comparativas (voos, hospedagens, pacotes e carros), ficha técnica completa de cada vencedor, cupons encontrados e os links diretos para conferir e finalizar no site se quiser.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMPTS PRONTOS -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Exemplos prontos</p>
+        <h2 class="section-title">Prompts para copiar e testar</h2>
+      </div>
+
+      <div class="stack-sm">
+        <div class="white-box" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Sem data definida — caçar o mês mais barato</div>
+            <p id="p1" style="font-size: 13px; color: var(--muted);">/decolar-trip Quero viajar de São Paulo para Maceió, 2 adultos, 7 noites, sem data fixa. Acha o mês e a semana mais baratos nos próximos 12 meses, voo + hotel nota 8+ com café e compara com pacote.</p>
+          </div>
+          <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; flex-shrink: 0;" onclick="copyText('p1', this)">Copiar</button>
+        </div>
+
+        <div class="white-box" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Mês específico + aluguel de carro</div>
+            <p id="p2" style="font-size: 13px; color: var(--muted);">/decolar-trip Quero ir de Belo Horizonte para Gramado em maio, 5 noites, 2 adultos. Busca a melhor data do mês, voo + hotel ou pousada nota 8.5+, compara pacote vs separado e inclui aluguel de carro retirando no aeroporto.</p>
+          </div>
+          <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; flex-shrink: 0;" onclick="copyText('p2', this)">Copiar</button>
+        </div>
+
+        <div class="white-box" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Datas fixas + alternativas próximas</div>
+            <p id="p3" style="font-size: 13px; color: var(--muted);">/decolar-trip Viagem do Rio de Janeiro para Recife de 10 a 17 de outubro, 2 adultos. Me mostra minhas datas exatas e também se mexer 1 ou 2 dias fica mais barato. Quero foco em hotel perto da praia com cancelamento grátis.</p>
+          </div>
+          <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; flex-shrink: 0;" onclick="copyText('p3', this)">Copiar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DICAS -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Boas práticas</p>
+        <h2 class="section-title">Dicas para economizar mais</h2>
+      </div>
+
+      <div class="surface-box list-divided">
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Dê flexibilidade de datas sempre que puder</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Mudar a ida em 1 ou 2 dias costuma reduzir o preço da passagem em 20% a 40%. Mesmo com datas fixas, a skill mostra a economia das datas vizinhas sem trocar sua escolha.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Prefira a extensão Claude in Chrome conectada</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            A navegação fica mais rápida e estável em janela desktop (1280×900+). Evite estar logado durante a busca para manter os preços comparáveis e seguros.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Compare tarifa não-reembolsável vs. cancelamento grátis</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Muitos cards exibem "cancelamento grátis", mas o menor preço listado é não-reembolsável. A skill abre o detalhe do quarto e mostra os dois valores lado a lado.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Confirme sempre no link antes de comprar</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Tarifas aéreas e disponibilidade mudam em tempo real. Use o relatório como curadoria rápida e valide o valor final direto no link entregue.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATENÇÃO -->
+    <section class="warn-box stack-md">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="warn-badge">!</span>
+        <h2 style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--warn-title);">Atenção</h2>
+      </div>
+
+      <p style="font-size: 14px; font-weight: 600; color: var(--warn-ink);">
+        Esta skill não possui qualquer ligação, vínculo, parceria, patrocínio ou afiliação oficial com a Decolar.
+      </p>
+
+      <p style="font-size: 13px; color: var(--warn-title); line-height: 1.6;">
+        Trata-se de um projeto totalmente independente. A escolha da plataforma nesta automação acontece <strong style="color: var(--warn-ink);">exclusivamente por facilidade e comodidade</strong>: ela concentra em um só lugar todos os principais produtos de viagem — voos, hospedagens, pacotes e aluguel de carros — tornando a pesquisa e a comparação muito mais simples e práticas em uma única jornada.
+      </p>
+
+      <div class="grid-3">
+        <div class="warn-subcard">
+          <div style="font-size: 12.5px; font-weight: 600; color: var(--warn-ink); margin-bottom: 4px;">Sem login ou dados</div>
+          <p style="font-size: 12px; color: var(--warn-title);">Nunca faz login, reserva, pagamento nem coleta dados pessoais.</p>
+        </div>
+        <div class="warn-subcard">
+          <div style="font-size: 12.5px; font-weight: 600; color: var(--warn-ink); margin-bottom: 4px;">Sem burlar proteções</div>
+          <p style="font-size: 12px; color: var(--warn-title);">Navega em páginas públicas normais; se houver captcha, pausa e chama você.</p>
+        </div>
+        <div class="warn-subcard">
+          <div style="font-size: 12.5px; font-weight: 600; color: var(--warn-ink); margin-bottom: 4px;">Uso 100% prático</div>
+          <p style="font-size: 12px; color: var(--warn-title);">Feita para economizar tempo pesquisando preços públicos no seu navegador.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPOM + INSTAGRAM -->
+    <section class="promo-grid">
+      <div class="promo-card accent-outline">
+        <div>
+          <p class="section-eyebrow">Cupom de desconto</p>
+          <div class="promo-big mono" id="couponCode">HUANFALCAO</div>
+          <p class="promo-text">
+            Até <strong style="color: var(--ink);">R$ 100 de desconto</strong> em hospedagens e pacotes.
+          </p>
+        </div>
+        <div>
+          <button class="btn-primary" onclick="copyText('couponCode', this)">Copiar cupom</button>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div>
+          <p class="section-eyebrow" style="color: var(--muted);">Acompanhe</p>
+          <div class="promo-big">@uolac1</div>
+          <p class="promo-text">
+            Siga no Instagram para mais dicas de IA, skills prontas, automações práticas e novidades.
+          </p>
+        </div>
+        <div>
+          <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer" class="btn-secondary">Seguir @uolac1 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchInstall(mode) {
+      ["claude", "npx", "manual"].forEach((id) => {
+        const active = id === mode;
+        document.getElementById("panel-" + id).classList.toggle("hidden", !active);
+        document.getElementById("tab-" + id).classList.toggle("active", active);
+      });
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copiado ✓";
+        setTimeout(() => { btn.innerText = original; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
