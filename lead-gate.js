@@ -5,7 +5,7 @@
  * Enquanto estiver vazia, o formulário funciona normalmente no navegador
  * e salva o cadastro no localStorage, mas só envia para a planilha após colar a URL.
  */
-const LEADS_ENDPOINT = "";
+const LEADS_ENDPOINT = "https://script.google.com/macros/s/AKfycby9FeBLM9SNqYgxsNp7Z6PZhWEkIncfmCsmLSmMfP-zCPum_Vd7VMb14pg9WXjPBZMV/exec";
 
 const LEAD_STORAGE_KEY = "uolac1_hub_lead_v1";
 
