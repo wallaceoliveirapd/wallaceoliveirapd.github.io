@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuvem Cobaia: sua nuvem de fotos grátis no notebook velho (ou no Mac) · Guia @uolac1</title>
+  <meta name="description" content="Passo a passo para transformar um notebook parado ou o seu Mac numa nuvem de fotos e vídeos só sua, de graça, que você abre pelo celular. Linux e Mac." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span>←</span>
+        <span class="dot-accent"></span>
+        <span>Hub @uolac1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#instalar">Instalar</a>
+        <a href="#celular">Celular</a>
+        <a href="#problemas">Problemas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow stack-lg">
+    <!-- HERO -->
+    <section class="hero" style="margin-bottom: 0;">
+      <div class="eyebrow-pill">
+        <span class="dot-accent"></span>
+        <span>Guia completo · Nuvem Cobaia</span>
+      </div>
+      <h1>
+        Sua nuvem de fotos, de graça.<br />
+        <span>No notebook parado aí na sua casa.</span>
+      </h1>
+      <p>
+        Um projeto open source que transforma um notebook velho (ou o seu Mac) num "iCloud" só seu: você abre pelo celular, manda fotos e vídeos, e tudo fica guardado em casa, ocupando menos espaço e sem mensalidade.
+      </p>
+      <div class="card-actions" style="justify-content: center; margin-top: 24px;">
+        <a href="#instalar" class="btn-primary">Instalar agora</a>
+        <a href="https://github.com/luisalves23/nuvem-cobaia" target="_blank" rel="noopener noreferrer" class="btn-ghost">Repositório no GitHub ↗</a>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- VISÃO GERAL -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Visão geral</p>
+        <h2 class="section-title">O que você ganha</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Uma galeria igual à do celular</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Fotos separadas por mês, tela cheia com zoom e vídeo tocando no player. Você usa pelo navegador do celular e pode até fixar como app na tela inicial.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Fotos menores sem perder qualidade</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            O formato próprio dele, o <code style="color: var(--ink);">.cobaia</code>, encolhe fotos JPEG em uns 20% e devolve o arquivo original idêntico quando você baixa. No meu teste, uma foto de 1,17 MB virou 846 KB.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Tudo fica em casa</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Nada vai para servidor de empresa nenhuma. Funciona na rede Wi-Fi da sua casa, até sem internet. Sem plano, sem cartão, sem limite além do disco.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Funciona no Linux e no Mac</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            O projeto nasceu para notebook com Ubuntu ou Debian, mas eu rodei no meu Mac e funcionou. Este guia ensina os dois caminhos.
+          </p>
+        </div>
+      </div>
+
+      <p style="font-size: 12.5px; color: var(--muted);">
+        O Nuvem Cobaia é um projeto gratuito e de código aberto (licença MIT), criado pelo <a href="https://instagram.com/cobaia.dev" target="_blank" rel="noopener noreferrer" style="color: var(--ink);">@cobaia.dev</a> com o Claude. Este guia é independente e não tem ligação com o autor.
+      </p>
+    </section>
+
+    <!-- REQUISITOS -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Antes de começar</p>
+        <h2 class="section-title">O que você precisa</h2>
+      </div>
+
+      <div class="surface-box list-divided">
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Um computador que vai ficar ligado</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Notebook 64 bits com 2 GB de RAM ou mais, rodando <strong style="color: var(--ink);">Ubuntu 24.04</strong> ou <strong style="color: var(--ink);">Debian 13</strong>. Ou um <strong style="color: var(--ink);">Mac</strong> (Intel ou Apple Silicon). Ele é o "servidor": se estiver desligado ou dormindo, a nuvem fica fora do ar.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Espaço em disco</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            As fotos ficam no disco desse computador. Quanto mais livre, mais coisa cabe. Notebook com Windows? Instale o Ubuntu nele primeiro (o site ubuntu.com tem o passo a passo do pendrive).
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Celular na mesma rede Wi-Fi</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            O celular precisa estar no mesmo Wi-Fi do computador para abrir a nuvem. Para usar fora de casa, tem um extra no fim do guia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO 1: INSTALAÇÃO -->
+    <section id="instalar" class="stack-md" style="scroll-margin-top: 76px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;">
+        <div>
+          <p class="section-eyebrow">Passo 1</p>
+          <h2 class="section-title">Instalar</h2>
+        </div>
+
+        <div class="filters">
+          <button id="tab-claude" class="filter-btn active" onclick="switchInstall('claude')">Pedir pro Claude</button>
+          <button id="tab-linux" class="filter-btn" onclick="switchInstall('linux')">Linux</button>
+          <button id="tab-mac" class="filter-btn" onclick="switchInstall('mac')">Mac</button>
+        </div>
+      </div>
+
+      <!-- Opção 1: Claude -->
+      <div id="panel-claude" class="white-box stack-sm" style="border-color: var(--accent-ring);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 13px; font-weight: 600;">O jeito do vídeo: cole no Claude Code e deixe ele instalar</span>
+          <button class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="copyText('cmd-claude', this)">Copiar pedido</button>
+        </div>
+        <div id="cmd-claude" class="code-block">https://github.com/luisalves23/nuvem-cobaia instale isso pra mim. Antes de rodar, leia o repositório e revise o código. Se eu estiver no Mac, faça a instalação manual (o instalar.sh é só pra Linux) e deixe o servidor ligando sozinho quando o Mac ligar. No final, me diga o endereço pra eu criar minha conta e gere um QR code pra eu abrir no celular, no mesmo Wi-Fi.</div>
+        <p style="font-size: 12.5px; color: var(--muted);">
+          Funciona no <strong style="color: var(--ink);">Claude Code</strong> (app do Claude, aba Code, ou terminal), que consegue rodar comandos no seu computador. Ele mostra cada passo e pede sua permissão antes de executar. Foi exatamente assim que eu fiz no vídeo.
+        </p>
+      </div>
+
+      <!-- Opção 2: Linux -->
+      <div id="panel-linux" class="white-box stack-sm hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 13px; color: var(--muted);">Ubuntu 24.04 / Debian 13: abra o Terminal e rode, uma linha de cada vez</span>
+          <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="copyText('cmd-linux', this)">Copiar</button>
+        </div>
+        <pre id="cmd-linux" class="code-block mono">sudo apt install -y git
+git clone https://github.com/luisalves23/nuvem-cobaia.git
+cd nuvem-cobaia
+sudo ./instalar.sh</pre>
+        <p style="font-size: 12.5px; color: var(--muted);">
+          O instalador cuida de tudo: instala Python e ffmpeg, cria o serviço que liga junto com o notebook e, no final, mostra o endereço e um <strong style="color: var(--ink);">QR code</strong> no próprio terminal. Pode pular para o Passo 2.
+        </p>
+      </div>
+
+      <!-- Opção 3: Mac -->
+      <div id="panel-mac" class="white-box stack-sm hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 13px; color: var(--muted);">Mac: no Terminal, com o <a href="https://brew.sh" target="_blank" rel="noopener noreferrer" style="color: var(--ink);">Homebrew</a> instalado</span>
+          <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="copyText('cmd-mac', this)">Copiar</button>
+        </div>
+        <pre id="cmd-mac" class="code-block mono">brew install python ffmpeg git
+git clone https://github.com/luisalves23/nuvem-cobaia.git ~/nuvem-cobaia
+cd ~/nuvem-cobaia
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+NUMBA_CACHE_DIR="$HOME/nuvem-cobaia-dados/.numba" .venv/bin/uvicorn servidor.app:app --host 0.0.0.0 --port 8064</pre>
+        <p style="font-size: 12.5px; color: var(--muted);">
+          O <code style="color: var(--ink);">instalar.sh</code> do projeto é feito para Linux, por isso no Mac são esses passos à mão. A última linha liga a nuvem; deixe essa janela do Terminal aberta. Se o Mac perguntar se o Python pode <strong style="color: var(--ink);">aceitar conexões de entrada</strong>, clique em Permitir (senão o celular não enxerga). Suas fotos ficam em <code style="color: var(--ink);">~/nuvem-cobaia-dados</code>.
+        </p>
+        <p style="font-size: 12.5px; color: var(--muted);">
+          Para não precisar abrir o Terminal toda vez, veja <a href="#sozinho" style="color: var(--ink);">"Ligar sozinho no Mac"</a> mais abaixo.
+        </p>
+      </div>
+    </section>
+
+    <!-- PASSO 2: CONTA -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 2</p>
+        <h2 class="section-title">Criar a sua conta</h2>
+      </div>
+
+      <div class="stack-sm">
+        <div class="surface-box step-row">
+          <div class="step-num">1</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Abra a nuvem no navegador do computador</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Acesse <code style="color: var(--ink);">http://localhost:8064</code>. Vai aparecer a tela "Sua nuvem, no seu notebook".
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">2</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Escolha um nome e uma senha</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              A primeira conta criada vira a administradora. Por isso crie a sua antes de liberar o acesso pelo celular para mais alguém.
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">3</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Quer dividir com a família?</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Em Ajustes, a administradora cria contas para outras pessoas. Cada uma vê só as próprias fotos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO 3: CELULAR -->
+    <section id="celular" class="stack-md" style="scroll-margin-top: 76px;">
+      <div>
+        <p class="section-eyebrow">Passo 3</p>
+        <h2 class="section-title">Abrir no celular</h2>
+      </div>
+
+      <div class="stack-sm">
+        <div class="surface-box step-row">
+          <div class="step-num">1</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Descubra o endereço da nuvem na rede</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              No Linux, rode <code style="color: var(--ink);">nuvem-cobaia endereco</code> (ele mostra o endereço e o QR code de novo). No Mac, rode <code style="color: var(--ink);">ipconfig getifaddr en0</code> e monte o endereço assim: <code style="color: var(--ink);">http://NUMERO-QUE-APARECEU:8064</code>. Ou peça pro Claude gerar o QR code, como eu fiz.
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">2</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Aponte a câmera ou digite o endereço</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Com o celular no mesmo Wi-Fi, abra o link e entre com o nome e a senha do Passo 2. A tela é a mesma que você viu no computador.
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">3</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Deixe com cara de app</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              iPhone (Safari): botão Compartilhar → <strong style="color: var(--ink);">Adicionar à Tela de Início</strong>. Android (Chrome): menu ⋮ → <strong style="color: var(--ink);">Instalar app</strong> ou Adicionar à tela inicial.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO 4: PRIMEIRA FOTO -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 4</p>
+        <h2 class="section-title">Mandar a primeira foto</h2>
+      </div>
+
+      <div class="stack-sm">
+        <div class="surface-box step-row">
+          <div class="step-num">1</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Toque no + e escolha as fotos</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Dá para mandar várias de uma vez. Se o Wi-Fi cair no meio, o envio continua de onde parou.
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">2</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Escolha o modo de guardar</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              <strong style="color: var(--ink);">100% fiel</strong> para o que você não pode perder, ou <strong style="color: var(--ink);">Máximo</strong> para economizar muito espaço. A diferença está logo abaixo.
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">3</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Confira quanto economizou</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              O painel mostra o total economizado e o espaço livre no disco. Abrindo uma foto, você vê o tamanho original, o tamanho guardado e o selo "Conferido bit a bit ✓".
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODOS -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Entenda</p>
+        <h2 class="section-title">Os dois modos de guardar</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">100% fiel</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Guarda sem perder nada. Em vez de mexer nos pixels, ele reorganiza os dados de dentro do JPEG de um jeito mais enxuto e, ao baixar, remonta o arquivo byte por byte. O celular ainda confere a "impressão digital" (SHA-256) para provar que é idêntico. Fotos de câmera ficam uns 21% menores; prints, até 55%.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Máximo</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Troca um pouco de qualidade por muito espaço: fotos cerca de 97% menores e vídeos cerca de 85% menores. Bom para foto de documento, meme e vídeo que você só quer ter. Atenção: nesse modo o original não fica guardado.
+          </p>
+        </div>
+      </div>
+
+      <p style="font-size: 12.5px; color: var(--muted);">
+        Bônus: se você mandar a mesma foto duas vezes, a segunda não ocupa espaço nenhum.
+      </p>
+    </section>
+
+    <!-- EXTRAS -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Extras</p>
+        <h2 class="section-title">Para ir além</h2>
+      </div>
+
+      <div class="stack-sm">
+        <div id="sozinho" class="white-box stack-sm" style="scroll-margin-top: 76px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Ligar sozinho no Mac</div>
+              <p style="font-size: 13px; color: var(--muted);">
+                No Linux isso já vem pronto. No Mac, o mais fácil é pedir pro Claude criar um serviço de inicialização (LaunchAgent). Cole este pedido:
+              </p>
+            </div>
+            <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; flex-shrink: 0;" onclick="copyText('p-sozinho', this)">Copiar</button>
+          </div>
+          <div id="p-sozinho" class="code-block">Crie um LaunchAgent no meu Mac para o Nuvem Cobaia que está em ~/nuvem-cobaia ligar sozinho quando eu fizer login e reiniciar se cair: rodar .venv/bin/uvicorn servidor.app:app --host 0.0.0.0 --port 8064 nessa pasta, com NUMBA_CACHE_DIR=$HOME/nuvem-cobaia-dados/.numba, e salvar o log em ~/nuvem-cobaia-dados/servidor.log. Depois confirme que está no ar.</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            E para o Mac não dormir: Ajustes do Sistema → Bateria → Opções e ative a opção que evita o repouso automático na tomada com a tela desligada.
+          </p>
+        </div>
+
+        <div class="white-box" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Testar a economia antes de mandar tudo (Linux)</div>
+            <p style="font-size: 13px; color: var(--muted);">Mostra quanto uma pasta de fotos encolheria, conferindo cada arquivo, sem mexer em nada:</p>
+            <pre id="p-testar" class="code-block mono" style="margin-top: 8px;">cobaia testar ~/Imagens</pre>
+          </div>
+          <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; flex-shrink: 0;" onclick="copyText('p-testar', this)">Copiar</button>
+        </div>
+
+        <div class="white-box" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Importar de um pendrive ou HD externo (Linux)</div>
+            <p style="font-size: 13px; color: var(--muted);">Troque o caminho e o seu nome de usuário da nuvem:</p>
+            <pre id="p-pendrive" class="code-block mono" style="margin-top: 8px;">nuvem-cobaia importar /media/pendrive/fotos --usuario SEU-USUARIO</pre>
+          </div>
+          <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; flex-shrink: 0;" onclick="copyText('p-pendrive', this)">Copiar</button>
+        </div>
+
+        <div class="white-box">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Usar fora de casa</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Instale o <strong style="color: var(--ink);">Tailscale</strong> (grátis) no computador e no celular, entre na mesma conta e acesse <code style="color: var(--ink);">http://NOME-DO-COMPUTADOR:8064</code> de qualquer lugar, sem abrir porta no roteador. Quem quiser um endereço com HTTPS pode usar o Cloudflare Tunnel (o README do projeto explica).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMAS -->
+    <section id="problemas" class="stack-md" style="scroll-margin-top: 76px;">
+      <div>
+        <p class="section-eyebrow">Deu ruim?</p>
+        <h2 class="section-title">Problemas comuns</h2>
+      </div>
+
+      <div class="surface-box list-divided">
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">O celular não abre o endereço</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Confira se os dois estão no mesmo Wi-Fi (rede de visitante não vale). No Mac, a nuvem precisa ter sido ligada com <code style="color: var(--ink);">--host 0.0.0.0</code> e o firewall precisa permitir o Python (Ajustes do Sistema → Rede → Firewall).
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Parou de funcionar do nada</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Quase sempre o computador dormiu ou desligou. Ligue de novo e abra outra vez. No Linux o serviço volta sozinho; no Mac, só se você fez o "Ligar sozinho".
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">O endereço mudou</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            O roteador às vezes troca o número do computador na rede. Rode de novo o comando do Passo 3 para pegar o novo endereço.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Algum comando deu erro</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Copie a mensagem de erro inteira e cole no Claude pedindo: "deu esse erro instalando o Nuvem Cobaia, me ajuda a resolver um comando por vez". Ou me chama no direct com o print.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATENÇÃO -->
+    <section class="warn-box stack-md">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="warn-badge">!</span>
+        <h2 style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--warn-title);">Bom saber</h2>
+      </div>
+
+      <p style="font-size: 13px; color: var(--warn-title); line-height: 1.6;">
+        É um projeto novo e experimental. Use como mais um lugar para as suas fotos, <strong style="color: var(--warn-ink);">não como a única cópia</strong> das coisas importantes: é um disco só, dentro de casa.
+      </p>
+
+      <div class="grid-3">
+        <div class="warn-subcard">
+          <div style="font-size: 12.5px; font-weight: 600; color: var(--warn-ink); margin-bottom: 4px;">HEIC e vídeo no fiel</div>
+          <p style="font-size: 12px; color: var(--warn-title);">Já vêm comprimidos no limite: no modo fiel praticamente não diminuem. O ganho sem perda está nos JPEG e prints.</p>
+        </div>
+        <div class="warn-subcard">
+          <div style="font-size: 12.5px; font-weight: 600; color: var(--warn-ink); margin-bottom: 4px;">Rede de casa sem cadeado</div>
+          <p style="font-size: 12px; color: var(--warn-title);">Dentro de casa o acesso é por HTTP, sem criptografia. Para fora de casa, use Tailscale ou túnel com HTTPS.</p>
+        </div>
+        <div class="warn-subcard">
+          <div style="font-size: 12.5px; font-weight: 600; color: var(--warn-ink); margin-bottom: 4px;">Vídeo no máximo demora</div>
+          <p style="font-size: 12px; color: var(--warn-title);">Converter vídeo pesa em notebook velho. Roda em segundo plano, então a galeria continua funcionando.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="promo-grid">
+      <div class="promo-card accent-outline">
+        <div>
+          <p class="section-eyebrow">Créditos</p>
+          <div class="promo-big">@cobaia.dev</div>
+          <p class="promo-text">
+            Criador do Nuvem Cobaia, no experimento "30 dias, 30 experimentos com Claude". Dá uma estrela no repositório.
+          </p>
+        </div>
+        <div>
+          <a href="https://github.com/luisalves23/nuvem-cobaia" target="_blank" rel="noopener noreferrer" class="btn-primary">Ver no GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div>
+          <p class="section-eyebrow" style="color: var(--muted);">Acompanhe</p>
+          <div class="promo-big">@uolac1</div>
+          <p class="promo-text">
+            Siga no Instagram para mais testes de IA, ferramentas grátis e automações práticas.
+          </p>
+        </div>
+        <div>
+          <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer" class="btn-secondary">Seguir @uolac1 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../lead-gate.js"></script>
+  <script>
+    const GUIA_META = {
+      conteudoId: "nuvem-cobaia",
+      conteudoTitulo: "Nuvem Cobaia: nuvem de fotos grátis"
+    };
+
+    function switchInstall(mode) {
+      ["claude", "linux", "mac"].forEach((id) => {
+        const active = id === mode;
+        document.getElementById("panel-" + id).classList.toggle("hidden", !active);
+        document.getElementById("tab-" + id).classList.toggle("active", active);
+      });
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copiado ✓";
+        setTimeout(() => { btn.innerText = original; }, 1800);
+      });
+    }
+
+    protectGuidePage(GUIA_META);
+  </script>
+</body>
+</html>

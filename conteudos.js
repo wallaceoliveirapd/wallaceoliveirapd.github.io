@@ -1,6 +1,24 @@
 // Adicione novos conteúdos aqui — cada objeto vira automaticamente um card no Hub.
 const CONTEUDOS = [
   {
+    id: "nuvem-cobaia",
+    categoria: "Guias",
+    badge: "Guia · Nuvem de fotos",
+    destaque: true,
+    data: "Dez 2026",
+    titulo: "Nuvem Cobaia: sua nuvem de fotos grátis",
+    descricao:
+      "Transforme um notebook parado (ou o seu Mac) num iCloud só seu: fotos e vídeos pelo celular, guardados em casa, ocupando menos espaço e sem mensalidade.",
+    destaques: [
+      "Passo a passo para Linux e para Mac",
+      "Instalação colando um pedido no Claude Code",
+      "Fotos ~21% menores sem perder nenhum bit",
+      "Abre no celular como app, no Wi-Fi de casa"
+    ],
+    guiaUrl: "guias/nuvem-cobaia.html",
+    repoUrl: "https://github.com/luisalves23/nuvem-cobaia"
+  },
+  {
     id: "trip-search",
     categoria: "Skills",
     badge: "Skill · Viagens",
