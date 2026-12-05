@@ -1246,6 +1246,12 @@ code, pre, .mono {
     margin: 0 !important;
   }
 
+  .gate-locked {
+    filter: none !important;
+    pointer-events: auto !important;
+    user-select: auto !important;
+  }
+
   .hero {
     padding-top: 8px !important;
     padding-bottom: 16px !important;

@@ -841,10 +841,15 @@
       if (e.key === "Escape") closeLightbox();
     });
 
+    const GUIA_META = {
+      conteudoId: "manual-muse",
+      conteudoTitulo: "Manual Completo da MUSE (Meta AI)"
+    };
+
     function baixarPdfGuia() {
       requestGatedAccess({
-        conteudoId: "manual-muse",
-        conteudoTitulo: "Manual Completo da MUSE (Meta AI)",
+        conteudoId: GUIA_META.conteudoId,
+        conteudoTitulo: GUIA_META.conteudoTitulo,
         acao: "baixar_pdf",
         targetUrl: "../pdfs/Manual-MUSE.pdf",
         newTab: true
@@ -852,6 +857,7 @@
     }
 
     renderPrompts();
+    protectGuidePage(GUIA_META);
   </script>
 </body>
 </html>
