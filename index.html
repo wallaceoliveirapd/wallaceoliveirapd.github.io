@@ -141,6 +141,9 @@
           `;
 
           if (isFeatured) {
+            const thumbHtml = item.thumbUrl
+              ? `<div class="card-thumb-featured"><img src="${item.thumbUrl}" alt="${item.titulo}" loading="eager" /></div>`
+              : "";
             return `
               <article class="content-card featured">
                 <div>
@@ -152,14 +155,22 @@
                   <p class="card-desc">${item.descricao}</p>
                   ${actions}
                 </div>
-                ${highlightsHtml}
+                <div class="featured-side">
+                  ${thumbHtml}
+                  ${highlightsHtml}
+                </div>
               </article>
             `;
           }
 
+          const cardThumbHtml = item.thumbUrl
+            ? `<div class="card-thumb"><img src="${item.thumbUrl}" alt="${item.titulo}" loading="lazy" /></div>`
+            : "";
+
           return `
             <article class="content-card">
               <div>
+                ${cardThumbHtml}
                 <div class="card-meta">
                   <span class="tag">${item.badge}</span>
                   <span class="card-date">${item.data}</span>

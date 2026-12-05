@@ -16,7 +16,8 @@ const CONTEUDOS = [
       "10 prompts prontos com lacunas interativas + PDF A4 para baixar"
     ],
     guiaUrl: "guias/muse.html",
-    pdfUrl: "pdfs/Manual-MUSE.pdf"
+    pdfUrl: "pdfs/Manual-MUSE.pdf",
+    thumbUrl: "img/muse/thumb-muse.jpg"
   },
   {
     id: "nuvem-cobaia",
