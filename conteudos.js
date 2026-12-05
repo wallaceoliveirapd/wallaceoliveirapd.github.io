@@ -1,10 +1,28 @@
 // Adicione novos conteúdos aqui — cada objeto vira automaticamente um card no Hub.
 const CONTEUDOS = [
   {
+    id: "manual-muse",
+    categoria: "Guias",
+    badge: "Guia · Meta AI",
+    destaque: true,
+    data: "Dez 2026",
+    titulo: "Manual Completo da MUSE (Meta AI)",
+    descricao:
+      "Tutorial completo e prático da nova IA da Meta: conecte Instagram e Meta Ads, gere vídeos do seu clone direto no chat, crie campanhas pausadas e analise concorrentes.",
+    destaques: [
+      "Passo a passo visual com prints reais circulados da MUSE",
+      "Como gerar vídeos do seu clone no chat (Parte 1 + Parte 2, sem legenda)",
+      "Fluxo seguro para criar anúncios pausados e auditar Pixel na fonte",
+      "10 prompts prontos com lacunas interativas + PDF A4 para baixar"
+    ],
+    guiaUrl: "guias/muse.html",
+    pdfUrl: "pdfs/Manual-MUSE.pdf"
+  },
+  {
     id: "nuvem-cobaia",
     categoria: "Guias",
     badge: "Guia · Nuvem de fotos",
-    destaque: true,
+    destaque: false,
     data: "Dez 2026",
     titulo: "Nuvem Cobaia: sua nuvem de fotos grátis",
     descricao:
@@ -22,7 +40,7 @@ const CONTEUDOS = [
     id: "trip-search",
     categoria: "Skills",
     badge: "Skill · Viagens",
-    destaque: true,
+    destaque: false,
     data: "Nov 2026",
     titulo: "Trip Search (decolar-trip)",
     descricao:

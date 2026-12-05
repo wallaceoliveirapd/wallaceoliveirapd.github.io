@@ -448,15 +448,24 @@ code, pre, .mono {
 }
 
 .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 500;
   color: var(--muted);
-  padding: 8px 10px;
-  transition: color 150ms ease;
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .btn-ghost:hover {
   color: var(--ink);
+  background: var(--surface);
 }
 
 /* Divider */
@@ -778,4 +787,537 @@ code, pre, .mono {
   color: var(--subtle);
   text-align: center;
   line-height: 1.45;
+}
+
+/* =========================================================
+   Guia Interativo Avançado (Manual MUSE e guias longos)
+   ========================================================= */
+
+.module-nav-wrap {
+  position: sticky;
+  top: 56px;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.module-nav {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.module-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.module-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.module-pill:hover,
+.module-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.module-section {
+  scroll-margin-top: 118px;
+}
+
+/* Callout informativo (destaque de regra importante) */
+.callout-info {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-ring);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.callout-info-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.callout-info p {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* Prints anotados + legenda numerada */
+.shot-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(210px, 270px) 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.shot-card.wide {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.shot-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  cursor: zoom-in;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.shot-frame:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(29, 29, 31, 0.78);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+}
+
+.shot-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shot-legend-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shot-legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shot-legend-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.shot-legend-list li strong {
+  color: var(--ink);
+}
+
+.badge-num {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+/* Lightbox para ampliar prints */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(29, 29, 31, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-backdrop.hidden {
+  display: none;
+}
+
+.lightbox-img {
+  max-width: 96vw;
+  max-height: 90vh;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  background: #FFFFFF;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(29, 29, 31, 0.85);
+  color: #FFFFFF;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Biblioteca de Prompts com Lacunas Interativas */
+.prompt-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prompt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.prompt-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.prompt-when {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.prompt-vars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.var-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.var-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.var-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.var-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.prompt-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.var-highlight {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 216, 237, 0.35);
+}
+
+.var-highlight.filled {
+  background: rgba(29, 29, 31, 0.08);
+  color: var(--ink);
+  border-color: rgba(29, 29, 31, 0.2);
+}
+
+/* Checklist rápido */
+.checklist-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.checklist-list li strong {
+  color: var(--ink);
+}
+
+.check-dot {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-ring);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+@media (max-width: 760px) {
+  .module-nav {
+    justify-content: flex-start;
+    padding: 10px 16px;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .shot-card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .shot-card:not(.wide) .shot-frame {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .prompt-card {
+    padding: 16px;
+  }
+
+  .prompt-vars {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a[href^="#"] {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Impressão / PDF A4 (@media print)
+   ========================================================= */
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm 14mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #1D1D1F !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .topbar,
+  .module-nav-wrap,
+  .card-actions,
+  .prompt-actions,
+  .prompt-vars,
+  .filters,
+  .shot-zoom-hint,
+  .lightbox-backdrop,
+  .gate-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .container-narrow {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .hero {
+    padding-top: 8px !important;
+    padding-bottom: 16px !important;
+    text-align: left !important;
+  }
+
+  .hero h1 {
+    font-size: 24pt !important;
+  }
+
+  .hero p {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .module-section {
+    scroll-margin-top: 0 !important;
+    margin-top: 18px !important;
+  }
+
+  .module-section > div:first-child,
+  .section-eyebrow,
+  .section-title {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Mostrar todos os prompts no PDF, independente da aba filtrada */
+  .prompt-card.hidden {
+    display: flex !important;
+  }
+
+  .shot-card,
+  .prompt-card,
+  .surface-box,
+  .white-box,
+  .callout-info,
+  .warn-box,
+  .promo-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .shot-card {
+    grid-template-columns: 205px 1fr !important;
+    padding: 14px !important;
+    gap: 16px !important;
+  }
+
+  .shot-card.wide {
+    grid-template-columns: 1fr !important;
+  }
+
+  .shot-frame img {
+    max-height: 410px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .shot-card.wide .shot-frame img {
+    max-height: 310px !important;
+  }
+
+  .prompt-preview {
+    font-size: 9.5pt !important;
+    line-height: 1.5 !important;
+    padding: 10px 12px !important;
+  }
+
+  .site-footer {
+    margin-top: 20px !important;
+    padding-top: 12px !important;
+  }
 }

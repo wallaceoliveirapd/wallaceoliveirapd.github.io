@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Completo da MUSE (Meta AI) — Guia Prático · @uolac1</title>
+  <meta name="description" content="Tutorial completo da MUSE (nova IA da Meta): como conectar Instagram e Meta Ads, gerar vídeos do seu clone, criar anúncios, analisar concorrentes e 10 prompts prontos com lacunas." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span>←</span>
+        <span class="dot-accent"></span>
+        <span>Hub @uolac1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#prompts">Prompts</a>
+        <a href="#dicas">Dicas</a>
+        <button type="button" class="nav-pill" style="background: transparent; cursor: pointer;" onclick="baixarPdfGuia()">Baixar PDF A4</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ÍNDICE RÁPIDO STICKY -->
+  <div class="module-nav-wrap" role="navigation" aria-label="Navegação por módulos">
+    <div class="module-nav">
+      <a href="#conectar" class="module-pill">1. Conectar contas</a>
+      <a href="#clone" class="module-pill">2. Vídeo do clone</a>
+      <a href="#anuncios" class="module-pill">3. Criar anúncios</a>
+      <a href="#concorrentes" class="module-pill">4. Concorrentes</a>
+      <a href="#prompts" class="module-pill">5. Prompts prontos</a>
+      <a href="#dicas" class="module-pill">6. Dicas Pro</a>
+    </div>
+  </div>
+
+  <main class="container-narrow stack-lg">
+    <!-- HERO -->
+    <section class="hero" style="margin-bottom: 0;">
+      <div class="eyebrow-pill">
+        <span class="dot-accent"></span>
+        <span>Manual Completo · MUSE (Nova IA da Meta)</span>
+      </div>
+      <h1>
+        Domine a MUSE na prática.<br />
+        <span>Do seu clone aos anúncios no ar.</span>
+      </h1>
+      <p>
+        Guia direto ao ponto para iniciantes, intermediários e gestores de tráfego: conecte Instagram e Meta Ads, gere vídeos do seu clone direto no chat, crie campanhas pausadas para aprovação e mapeie concorrentes com prompts prontos.
+      </p>
+      <div class="card-actions" style="justify-content: center; margin-top: 24px;">
+        <a href="#conectar" class="btn-primary">Começar do zero</a>
+        <a href="#prompts" class="btn-secondary">Ir para os 10 prompts</a>
+        <button type="button" class="btn-ghost" onclick="baixarPdfGuia()">Baixar PDF A4</button>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- VISÃO GERAL -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">O que você vai dominar</p>
+        <h2 class="section-title">Por que a MUSE muda o jogo no tráfego e conteúdo</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Conexão nativa + Browser próprio</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Além de conectar Instagram, Facebook e Gerenciador de Negócios da Meta, a MUSE abre um navegador real para montar campanhas, conferir eventos no Pixel e auditar números na fonte.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Vídeo do seu clone direto no chat</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Sem tela complicada de edição: você anexa sua foto ou vídeo de referência no chat e pede o roteiro, tom de voz, CTA de anúncio e divisão em partes naturalmente.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Anúncios pausados para sua aprovação</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Você pode mandar ela estruturar campanha, conjuntos e criativos sempre <strong>pausados</strong>, gerar o documento completo da estratégia e só ligar depois do seu "Pode ligar".
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Inteligência competitiva visual</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Mapeia mecanismos vencedores do seu nicho (como gatilho de comentário → DM) e monta tabelas interativas de cruzamento palavra-chave × concorrente para achar gaps baratos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- MÓDULO 1: CONECTAR CONTAS -->
+    <section id="conectar" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Módulo 1 · Configuração inicial</p>
+        <h2 class="section-title">Como conectar Instagram e Meta Ads na MUSE</h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        Antes de pedir análises ou criação de campanhas, conecte suas contas oficiais dentro do menu <strong>Conectores</strong>. Leva menos de 2 minutos e libera acesso direto ao seu perfil, DMs e Gerenciador de Negócios.
+      </p>
+
+      <div class="stack-sm">
+        <div class="surface-box step-row">
+          <div class="step-num">1</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Abra o menu de Conectores</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              No app da MUSE (celular) ou na barra lateral esquerda (desktop), toque no ícone de <strong>4 formas geométricas</strong> (Apps / Conectores) para abrir a lista de integrações.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-box step-row">
+          <div class="step-num">2</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Em "Social", conecte Instagram, Facebook e Mensagens</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Toque em <strong>Conectar</strong> (depois muda para <strong>Ver</strong>) em <strong>Instagram</strong>, <strong>Facebook</strong> e <strong>Mensagens do Instagram</strong>. Use sua conta profissional (Comercial ou Criador) vinculada à Página do Facebook.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-box step-row">
+          <div class="step-num">3</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Em "Negócios", conecte o Gerenciador de Negócios da Meta</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Role até a seção <strong>Negócios</strong> e conecte o <strong>Gerenciador de Negócios da Meta</strong>. Selecione o portfólio empresarial e a conta de anúncios correta que você deseja que a MUSE leia e opere.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-box step-row">
+          <div class="step-num">4</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Login no Browser integrado (quando necessário)</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Para ações avançadas no Ads Manager ou Gerenciador de Eventos, a MUSE abre uma <strong>Sessão do navegador</strong>. Se pedir senha ou código de 2 fatores (2FA), clique em <strong>Assumir o controle do navegador</strong>, faça login manualmente e devolva o controle para ela.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRINT 1 ANOTADO -->
+      <div class="shot-card">
+        <div class="shot-frame" onclick="openLightbox('../img/muse/01-conectores.png', 'Tela de Conectores na MUSE')">
+          <img src="../img/muse/01-conectores.png" alt="Tela de Conectores na MUSE destacando Social e Gerenciador de Negócios da Meta" loading="lazy" />
+          <span class="shot-zoom-hint">Ampliar ↗</span>
+        </div>
+        <div class="shot-legend">
+          <div class="shot-legend-title">Onde conectar cada conta (menu Conectores)</div>
+          <ul class="shot-legend-list">
+            <li>
+              <span class="badge-num">1</span>
+              <span><strong>Seção Social:</strong> conecte <em>Instagram</em>, <em>Facebook</em>, <em>Threads</em> e <em>Mensagens do Instagram</em>. Quando aparecer <strong>Ver</strong> em azul, a conta já está ativa.</span>
+            </li>
+            <li>
+              <span class="badge-num">2</span>
+              <span><strong>Seção Negócios:</strong> conecte o <em>Gerenciador de Negócios da Meta</em> para liberar leitura de métricas, Pixel e criação de campanhas no Meta Ads.</span>
+            </li>
+          </ul>
+          <div class="callout-info">
+            <div class="callout-info-title"><span class="dot-accent"></span>Dica para gestores com várias contas</div>
+            <p>Sempre informe no prompt o <strong>nome ou ID da conta de anúncios</strong> e do <strong>Pixel</strong> que você quer mexer — assim a MUSE não confunde clientes ou contas de teste.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- MÓDULO 2: VÍDEO DO CLONE -->
+    <section id="clone" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Módulo 2 · Vídeos com seu rosto e voz</p>
+        <h2 class="section-title">Como gerar vídeos do seu clone na MUSE</h2>
+      </div>
+
+      <div class="callout-info">
+        <div class="callout-info-title"><span class="dot-accent"></span>Importante: não existe uma tela separada para gerar vídeo</div>
+        <p>
+          Na MUSE, você <strong>não</strong> precisa procurar um menu oculto de "Estúdio de Vídeo". Você gera o vídeo do seu clone <strong>no próprio campo de mensagem do chat</strong>, anexando sua foto ou vídeo de referência no botão <strong>+</strong> e descrevendo exatamente o que quer em linguagem natural.
+        </p>
+      </div>
+
+      <!-- Os 5 pilares do vídeo clone perfeito -->
+      <div class="grid-2">
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">1. Anexe uma referência limpa no "+"</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Use uma foto ou vídeo curto seu bem iluminado, olhando para a câmera, enquadramento de peito pra cima e fundo limpo. Quanto melhor a referência, mais fiel fica o clone.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">2. Peça sempre "sem legenda"</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Regra de ouro: mande gerar <strong>sem legenda embutida</strong>. Legendas geradas por IA dentro do vídeo costumam errar acentos em português — você legenda depois em 10 segundos no CapCut ou Edits.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">3. Especifique voz, ritmo e postura</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Diga claramente: <em>"voz masculina/feminina natural em português do Brasil, ritmo conversacional, sem parecer locutor de rádio, olhando pra câmera como quem grava um story"</em>.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">4. Defina o CTA certo (Anúncio ≠ Orgânico)</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Se for criativo de tráfego pago, peça <strong>CTA de anúncio</strong> (<em>"clique em Saiba mais"</em> / <em>"toque no link abaixo"</em>) e avise explicitamente: <em>"nada de falar 'comenta aqui'"</em> (a menos que seja campanha de engajamento).
+          </p>
+        </div>
+      </div>
+
+      <!-- PRINT 2 ANOTADO -->
+      <div class="shot-card">
+        <div class="shot-frame" onclick="openLightbox('../img/muse/02-video-clone.png', 'Geração de vídeo do clone direto no chat da MUSE')">
+          <img src="../img/muse/02-video-clone.png" alt="Chat da MUSE gerando vídeo do clone dividido em Parte 1 e Parte 2" loading="lazy" />
+          <span class="shot-zoom-hint">Ampliar ↗</span>
+        </div>
+        <div class="shot-legend">
+          <div class="shot-legend-title">Anatomia de um vídeo de clone bem gerado</div>
+          <ul class="shot-legend-list">
+            <li>
+              <span class="badge-num">1</span>
+              <span><strong>Pedido natural com regras claras:</strong> roteiro completo, voz masculina, <em>sem legenda</em> e CTA de anúncio (<em>"clicar no link, Saiba mais — nada de 'comenta'"</em>).</span>
+            </li>
+            <li>
+              <span class="badge-num">2</span>
+              <span><strong>Parte 1 — Gancho e corpo:</strong> a MUSE divide roteiros maiores em blocos curtos para manter o sincronismo labial (lip-sync) e a expressão natural impecáveis.</span>
+            </li>
+            <li>
+              <span class="badge-num">3</span>
+              <span><strong>Parte 2 — Fechamento com CTA:</strong> segundo clipe no mesmo cenário e enquadramento para fechar com a chamada para ação.</span>
+            </li>
+            <li>
+              <span class="badge-num">4</span>
+              <span><strong>Botão "+":</strong> onde você anexa sua foto/vídeo de referência antes de enviar o prompt.</span>
+            </li>
+          </ul>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            <strong>Finalização em 1 minuto:</strong> baixe a Parte 1 e a Parte 2, junte os dois clipes no CapCut ou Instagram Edits, corte 0,2s de silêncio na emenda e adicione legendas dinâmicas limpas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- MÓDULO 3: ANÚNCIOS E AUDITORIA -->
+    <section id="anuncios" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Módulo 3 · Meta Ads na prática</p>
+        <h2 class="section-title">Como pedir para criar, auditar e ligar anúncios</h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        O segredo para usar a MUSE como um gestor sênior — sem correr risco de gastar verba errada — é trabalhar em <strong>3 etapas controladas</strong>: estratégia documentada → campanha criada pausada → conferência e aprovação.
+      </p>
+
+      <div class="stack-sm">
+        <div class="surface-box step-row">
+          <div class="step-num">1</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Peça a campanha SEMPRE pausada + documento .md</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Inclua no prompt: <em>"Monte a campanha no Gerenciador de Anúncios deixando tudo PAUSADO para eu aprovar antes de ligar, e me entregue o documento completo da estrutura."</em>
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">2</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Acompanhe no Browser integrado e aprove para ligar</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Clique em <strong>Abrir navegador</strong> para ver a MUSE operando o Ads Manager em tempo real. Conferiu orçamento, público, posicionamento e criativo? Só mandar <strong>"Pode ligar a campanha"</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="surface-box step-row">
+          <div class="step-num">3</div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Audite números e Pixel direto na fonte</div>
+            <p style="font-size: 13px; color: var(--muted);">
+              Desconfiou de alguma métrica? Peça pra ela cruzar o <strong>Gerenciador de Anúncios</strong> com o <strong>Gerenciador de Eventos</strong> — ela abre as duas telas e aponta até inconsistências de relatório da própria Meta.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRINT 3 ANOTADO -->
+      <div class="shot-card">
+        <div class="shot-frame" onclick="openLightbox('../img/muse/03-anuncio-chat.png', 'Criação de campanha pausada e documento de estratégia na MUSE')">
+          <img src="../img/muse/03-anuncio-chat.png" alt="MUSE criando campanha pausada no Gerenciador de Anúncios com documento .md" loading="lazy" />
+          <span class="shot-zoom-hint">Ampliar ↗</span>
+        </div>
+        <div class="shot-legend">
+          <div class="shot-legend-title">Campanha pausada + documento + benchmark do nicho</div>
+          <ul class="shot-legend-list">
+            <li>
+              <span class="badge-num">1</span>
+              <span><strong>Trava de segurança:</strong> a MUSE confirma que a campanha está sendo criada <em>pausada</em> para você revisar antes de gastar 1 real.</span>
+            </li>
+            <li>
+              <span class="badge-num">2</span>
+              <span><strong>Documento .md completo:</strong> ela entrega o plano inteiro salvo (objetivo, conjuntos, verba, criativos e URL) para você consultar ou enviar para um cliente.</span>
+            </li>
+            <li>
+              <span class="badge-num">3</span>
+              <span><strong>Leitura de mercado junto da campanha:</strong> antes de subir, ela pesquisou o que está funcionando no nicho (ex.: palavra-chave nos comentários → DM).</span>
+            </li>
+            <li>
+              <span class="badge-num">4</span>
+              <span><strong>Atalho dos Conectores:</strong> toque aqui sempre que quiser adicionar ou revisar contas conectadas.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PRINT 5 ANOTADO (DESKTOP WIDE) -->
+      <div class="shot-card wide">
+        <div class="shot-frame" onclick="openLightbox('../img/muse/05-browser-desktop.jpg', 'Sessão do navegador no desktop ativando campanha no Meta Ads')">
+          <img src="../img/muse/05-browser-desktop.jpg" alt="MUSE no desktop operando o Gerenciador de Anúncios lado a lado" loading="lazy" />
+          <span class="shot-zoom-hint">Ampliar ↗</span>
+        </div>
+        <div class="shot-legend">
+          <div class="shot-legend-title">No computador: controle total com a Sessão do Navegador ao lado</div>
+          <ul class="shot-legend-list">
+            <li>
+              <span class="badge-num">1</span>
+              <span><strong>Aprovação em 1 clique:</strong> quando você confirma <em>"Pode ligar a campanha"</em>, ela ativa campanha, conjuntos e anúncios na hora.</span>
+            </li>
+            <li>
+              <span class="badge-num">2</span>
+              <span><strong>Assumir o controle do navegador:</strong> clique aqui a qualquer momento para digitar senha, fazer 2FA ou ajustar um campo manualmente com seu mouse.</span>
+            </li>
+            <li>
+              <span class="badge-num">3</span>
+              <span><strong>Botão Parar:</strong> interrompe a ação da IA imediatamente se você quiser corrigir alguma instrução.</span>
+            </li>
+            <li>
+              <span class="badge-num">4</span>
+              <span><strong>Multi-abas reais:</strong> ela mantém abertos ao mesmo tempo o <em>Gerenciador de Eventos</em>, <em>Ads Manager</em>, <em>Instagram</em> e seu site para cruzar tudo.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PRINT 4 ANOTADO -->
+      <div class="shot-card">
+        <div class="shot-frame" onclick="openLightbox('../img/muse/04-browser-auditoria.png', 'Auditoria de eventos e métricas no Gerenciador de Eventos')">
+          <img src="../img/muse/04-browser-auditoria.png" alt="MUSE usando Browser integrado para auditar cliques e eventos Purchase no Pixel" loading="lazy" />
+          <span class="shot-zoom-hint">Ampliar ↗</span>
+        </div>
+        <div class="shot-legend">
+          <div class="shot-legend-title">Auditoria de métricas e Pixel direto na fonte</div>
+          <ul class="shot-legend-list">
+            <li>
+              <span class="badge-num">1</span>
+              <span><strong>Browser integrado:</strong> a MUSE abre o Gerenciador de Eventos para confirmar se os eventos (como <em>Purchase</em> / <em>Lead</em>) realmente dispararam.</span>
+            </li>
+            <li>
+              <span class="badge-num">2</span>
+              <span><strong>Diagnóstico real sem achismo:</strong> ela traz gasto, impressões, cliques no link, CTR, CPC, compras e ainda aponta divergências de relatório da Meta.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- MÓDULO 4: CONCORRENTES -->
+    <section id="concorrentes" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Módulo 4 · Espionagem estratégica</p>
+        <h2 class="section-title">Como fazer análise de concorrentes com a MUSE</h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        Em vez de pedir algo genérico como <em>"analise meus concorrentes"</em>, peça para a MUSE entregar <strong>dois ativos práticos</strong>: (1) o mapa de ofertas/mecanismos que mais engajam e vendem no nicho, e (2) uma <strong>matriz interativa de cruzamento</strong> mostrando onde todos brigam caro e onde existem espaços vazios (gaps) para você atacar.
+      </p>
+
+      <!-- PRINT 6 ANOTADO (WIDE) -->
+      <div class="shot-card wide">
+        <div class="shot-frame" onclick="openLightbox('../img/muse/06-concorrentes-matriz.jpg', 'Relatório interativo de cruzamento palavra-chave x concorrente')">
+          <img src="../img/muse/06-concorrentes-matriz.jpg" alt="Tabela interativa gerada pela MUSE cruzando palavras-chave e concorrentes" loading="lazy" />
+          <span class="shot-zoom-hint">Ampliar ↗</span>
+        </div>
+        <div class="shot-legend">
+          <div class="shot-legend-title">Como ler a matriz de cruzamento gerada pela MUSE</div>
+          <ul class="shot-legend-list">
+            <li>
+              <span class="badge-num">1</span>
+              <span><strong>Filtros interativos por camada:</strong> peça pra ela separar entre <em>Diretos completos</em>, <em>Diretos parciais</em>, <em>Indiretos</em>, <em>Cruzamento</em> e <em>Top 10 p/ atacar</em>.</span>
+            </li>
+            <li>
+              <span class="badge-num">2</span>
+              <span><strong>Leitura instantânea de oportunidades:</strong> linha cheia de bolinhas = termo disputado por todo mundo (CPC caro). Linha vazia ou parcial = <strong>gap de mercado</strong> onde você entra com custo baixo e posicionamento livre.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- MÓDULO 5: PROMPTS PRONTOS COM LACUNAS INTERATIVAS -->
+    <section id="prompts" class="module-section stack-md">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;">
+        <div>
+          <p class="section-eyebrow">Módulo 5 · Copiar e usar</p>
+          <h2 class="section-title">10 prompts prontos com lacunas</h2>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filtrar prompts por categoria">
+          <button type="button" class="filter-btn active" data-pcat="Todos">Todos (10)</button>
+          <button type="button" class="filter-btn" data-pcat="Clone">Clone de Vídeo</button>
+          <button type="button" class="filter-btn" data-pcat="Anúncios">Anúncios</button>
+          <button type="button" class="filter-btn" data-pcat="Concorrentes">Concorrentes</button>
+          <button type="button" class="filter-btn" data-pcat="Auditoria">Auditoria &amp; Pixel</button>
+        </div>
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--muted);">
+        Preencha os campos abaixo (eles atualizam o texto na hora) e clique em <strong>Copiar prompt</strong>. Se preferir, copie direto com as lacunas <code>[ASSIM]</code> e substitua dentro da MUSE.
+      </p>
+
+      <div id="promptsContainer" class="stack-md"></div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- MÓDULO 6: DICAS PRO & CHECKLIST -->
+    <section id="dicas" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Módulo 6 · Boas práticas</p>
+        <h2 class="section-title">Dicas de ouro (do iniciante ao gestor)</h2>
+      </div>
+
+      <div class="surface-box list-divided">
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Nunca deixe a IA ligar verba sem sua revisão</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Crie o hábito de terminar todo prompt de tráfego com <em>"deixe tudo PAUSADO e me mande o resumo para aprovar"</em>. Você ganha 95% da velocidade e mantém 100% do controle do cartão.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Clone natural = roteiro curto + sem legenda + voz definida</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Se o roteiro passar de 15 segundos, peça em <strong>Parte 1 (gancho + corpo)</strong> e <strong>Parte 2 (fechamento + CTA)</strong>. Sempre peça <em>sem legenda</em> e especifique gênero e ritmo da voz.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Respeite o rótulo de conteúdo gerado por IA na Meta</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Ao publicar vídeos ultra-realistas do seu clone no Instagram ou em anúncios, ative a marcação de conteúdo feito com IA quando aplicável — evita redução de alcance nas recomendações do Reels.
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Peça sempre um arquivo .md ou relatório interativo</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Respostas longas no chat se perdem rápido. Pedir <em>"salve a estratégia em um documento .md"</em> ou <em>"monte uma tabela interativa com filtros"</em> deixa tudo pronto para apresentar para sócios ou clientes.
+          </p>
+        </div>
+      </div>
+
+      <!-- CHECKLIST RÁPIDO -->
+      <div class="white-box stack-sm">
+        <div style="font-size: 14px; font-weight: 600;">Checklist antes de rodar sua primeira campanha com a MUSE</div>
+        <ul class="checklist-list">
+          <li><span class="check-dot">✓</span><span><strong>Conectores ativos:</strong> Instagram, Facebook, Mensagens do Instagram e Gerenciador de Negócios da Meta com status <em>Ver</em>.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Conta e Pixel nomeados:</strong> você informou no prompt exatamente qual conta de anúncios e Pixel usar.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Vídeo clone revisado:</strong> lip-sync limpo, sem legendas bugadas, CTA batendo com o objetivo da campanha.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Trava de pausa ligada:</strong> campanha criada pausada, orçamento diário conferido e URL de destino testada antes do <em>"Pode ligar"</em>.</span></li>
+        </ul>
+      </div>
+
+      <div class="warn-box">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+          <span class="warn-badge">Atenção</span>
+          <strong style="font-size: 14px; color: var(--warn-title);">Sobre privacidade e interface da MUSE</strong>
+        </div>
+        <p style="font-size: 13px; color: var(--warn-ink); line-height: 1.55;">
+          A MUSE recebe atualizações frequentes pela Meta — nomes de botões podem mudar levemente, mas a lógica continua igual: <strong>Conectores</strong> para integrar contas, <strong>chat com "+"</strong> para vídeos do clone e <strong>Browser integrado</strong> para operar e auditar o Meta Ads. Nunca compartilhe senhas no chat; use sempre o botão <em>Assumir o controle do navegador</em>.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider no-print" style="margin: 0;" />
+
+    <!-- CTA FINAL -->
+    <section class="promo-grid no-print">
+      <div class="promo-card accent-outline">
+        <div>
+          <p class="section-eyebrow">Versão offline</p>
+          <div class="promo-big">PDF A4</div>
+          <p class="promo-text">
+            Leve o manual completo, todos os prints anotados e os 10 prompts com lacunas para consultar quando quiser.
+          </p>
+        </div>
+        <div>
+          <button type="button" class="btn-primary" onclick="baixarPdfGuia()">Baixar Manual em PDF</button>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div>
+          <p class="section-eyebrow" style="color: var(--muted);">Mais conteúdos</p>
+          <div class="promo-big">@uolac1</div>
+          <p class="promo-text">
+            Novos guias práticos, skills de IA e bastidores reais de automação e tráfego publicados toda semana.
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="../index.html" class="btn-secondary">Ver todo o Hub</a>
+          <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer" class="btn-ghost">Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <span>© 2026 @uolac1 · Manual Prático da MUSE</span>
+      <div style="display: flex; gap: 18px;">
+        <a href="../index.html">Hub</a>
+        <a href="https://github.com/wallaceoliveirapd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightboxBackdrop" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Visualizar imagem ampliada">
+    <button type="button" class="lightbox-close" aria-label="Fechar imagem" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="../lead-gate.js"></script>
+  <script>
+    const PROMPTS = [
+      {
+        id: "p-clone-anuncio",
+        cat: "Clone",
+        badge: "Clone de Vídeo",
+        titulo: "1. Vídeo de anúncio com seu clone (Parte 1 + Parte 2, sem legenda)",
+        quando: "Anexe sua foto ou vídeo curto no botão '+' antes de enviar este prompt.",
+        vars: [
+          { key: "PRODUTO", label: "Seu produto / serviço", placeholder: "Ex.: Evoki (sistema para agências)" },
+          { key: "DOR", label: "Principal dor do cliente", placeholder: "Ex.: perder horas aprovando posts no WhatsApp" },
+          { key: "VOZ", label: "Gênero e tom da voz", placeholder: "Ex.: voz masculina, natural e direta" },
+          { key: "CTA", label: "CTA do anúncio", placeholder: "Ex.: clicar em Saiba mais e testar grátis" }
+        ],
+        template:
+          "Use minha imagem/vídeo anexado para gerar um vídeo do meu clone apresentando [PRODUTO] para quem sofre com [DOR].\n\nRegras obrigatórias:\n- Fala em português do Brasil, [VOZ], ritmo conversacional olhando para a câmera.\n- SEM legenda embutida no vídeo.\n- CTA de anúncio: [CTA] — nada de falar 'comenta aqui'.\n- Divida em 2 clipes curtos mantendo o mesmo cenário e enquadramento:\n  • Parte 1: gancho forte nos 3 primeiros segundos + corpo explicando a solução.\n  • Parte 2: fechamento direto com o CTA."
+      },
+      {
+        id: "p-clone-reel",
+        cat: "Clone",
+        badge: "Clone de Vídeo",
+        titulo: "2. Reel orgânico de autoridade com seu clone",
+        quando: "Para gravar conteúdo educativo rápido sem montar câmera e iluminação.",
+        vars: [
+          { key: "TEMA", label: "Tema do vídeo", placeholder: "Ex.: 3 erros que queimam verba no Meta Ads" },
+          { key: "PUBLICO", label: "Público-alvo", placeholder: "Ex.: donos de negócios locais" },
+          { key: "PALAVRA", label: "Palavra-chave nos comentários", placeholder: "Ex.: QUERO" },
+          { key: "VOZ", label: "Estilo da voz", placeholder: "Ex.: voz masculina, energética e didática" }
+        ],
+        template:
+          "Crie um vídeo do meu clone usando a referência anexada sobre: [TEMA], falando diretamente com [PUBLICO].\n\nConfigurações:\n- Português do Brasil, [VOZ], postura natural como quem grava um Reel no celular.\n- SEM legendas na tela.\n- Estrutura: gancho polêmico ou curioso (3s) + 3 pontos rápidos e práticos + fechamento pedindo para comentar '[PALAVRA]' para receber o material no Direct.\n- Se o roteiro ficar longo, divida em Parte 1 (gancho + pontos) e Parte 2 (fechamento com CTA)."
+      },
+      {
+        id: "p-clone-hooks",
+        cat: "Clone",
+        badge: "Clone de Vídeo",
+        titulo: "3. Gerar 3 ganchos (hooks) diferentes para teste de criativo",
+        quando: "Para testar qual abertura segura mais retenção (Thumbstop) no Meta Ads.",
+        vars: [
+          { key: "PRODUTO", label: "Produto / oferta", placeholder: "Ex.: mentoria de tráfego pago" },
+          { key: "PROMESSA", label: "Benefício principal", placeholder: "Ex.: cortar o custo por lead pela metade" },
+          { key: "VOZ", label: "Voz do clone", placeholder: "Ex.: voz feminina firme e próxima" }
+        ],
+        template:
+          "Usando minha foto/vídeo anexado, gere 3 variações curtas de abertura (ganchos de 5 a 7 segundos cada) vendendo [PRODUTO] com foco em [PROMESSA].\n\n- Gancho A: focado na dor / erro caro.\n- Gancho B: focado em curiosidade / bastidor.\n- Gancho C: focado em resultado direto com número.\n\nRegras: português do Brasil, [VOZ], SEM legenda e mantendo o mesmo fundo para eu emendar cada gancho no mesmo corpo de vídeo."
+      },
+      {
+        id: "p-ads-campanha",
+        cat: "Anúncios",
+        badge: "Anúncios",
+        titulo: "4. Criar campanha completa PAUSADA no Gerenciador de Anúncios",
+        quando: "Para montar estrutura profissional do zero sem risco de ligar verba antes da hora.",
+        vars: [
+          { key: "CONTA", label: "Nome/ID da conta de anúncios", placeholder: "Ex.: Conta Principal — Minha Empresa" },
+          { key: "OBJETIVO", label: "Objetivo da campanha", placeholder: "Ex.: Vendas (conversão) / Leads / Mensagens" },
+          { key: "ORCAMENTO", label: "Orçamento diário", placeholder: "Ex.: R$ 50/dia" },
+          { key: "PUBLICO", label: "Público e região", placeholder: "Ex.: Brasil, 24 a 48 anos, interesse em marketing" },
+          { key: "URL", label: "Link de destino", placeholder: "Ex.: https://seusite.com.br/oferta" }
+        ],
+        template:
+          "Acesse minha conta de anúncios [CONTA] pelo Gerenciador de Negócios e monte uma nova campanha com objetivo de [OBJETIVO], orçamento diário de [ORCAMENTO] e público [PUBLICO], enviando tráfego para [URL].\n\nRegras obrigatórias:\n1. Crie tudo PAUSADO (campanha, conjuntos e anúncios) para eu aprovar antes de ligar.\n2. Separe 2 conjuntos de teste (1 aberto/Advantage+ e 1 segmentado) com nomenclatura limpa.\n3. Gere um documento .md com o resumo completo da estrutura, textos, títulos e configurações aplicadas para minha aprovação."
+      },
+      {
+        id: "p-ads-boost-reel",
+        cat: "Anúncios",
+        badge: "Anúncios",
+        titulo: "5. Escalar um Reel validado (Engajamento → Comentário → DM)",
+        quando: "Quando um Reel já performou bem no orgânico e você quer multiplicar comentários e DMs.",
+        vars: [
+          { key: "REEL_URL", label: "Link do Reel no Instagram", placeholder: "Ex.: https://www.instagram.com/reel/..." },
+          { key: "PALAVRA", label: "Palavra gatilho do Reel", placeholder: "Ex.: QUERO" },
+          { key: "ORCAMENTO", label: "Verba diária", placeholder: "Ex.: R$ 30/dia" },
+          { key: "NICHO", label: "Seu nicho", placeholder: "Ex.: inteligência artificial para negócios" }
+        ],
+        template:
+          "Quero impulsionar este Reel que já validou organicamente: [REEL_URL]. Ele usa o mecanismo de comentar '[PALAVRA]' para receber resposta no Direct.\n\nFaça o seguinte:\n1. Pesquise rapidamente o que os maiores perfis de [NICHO] estão fazendo nesse mesmo mecanismo de comentário → DM.\n2. Monte uma campanha de Engajamento no Gerenciador de Anúncios com verba de [ORCAMENTO], usando a publicação existente (para preservar curtidas e comentários).\n3. Deixe tudo PAUSADO para eu aprovar e me entregue o plano completo em um arquivo .md."
+      },
+      {
+        id: "p-ads-copies",
+        cat: "Anúncios",
+        badge: "Anúncios",
+        titulo: "6. Criar pacote de copies + roteiros + ângulos para teste A/B",
+        quando: "Antes de subir novos criativos, para ter variações de ângulo prontas.",
+        vars: [
+          { key: "PRODUTO", label: "Produto / serviço", placeholder: "Ex.: curso de automação com IA" },
+          { key: "PRECO", label: "Ticket / oferta", placeholder: "Ex.: R$ 297 ou 12x de R$ 29,70" },
+          { key: "OBJECOES", label: "Principais objeções", placeholder: "Ex.: falta de tempo e achar difícil" }
+        ],
+        template:
+          "Crie um pacote de criativos para Meta Ads vendendo [PRODUTO] (oferta: [PRECO]), quebrando as objeções: [OBJECOES].\n\nEntregue organizado em 3 ângulos distintos (Dor, Prova/Bastidor e Oferta Direta), contendo para cada ângulo:\n- 1 roteiro curto de vídeo (até 30s) dividido em Gancho, Corpo e CTA de anúncio\n- 2 textos principais (1 curto de até 3 linhas + 1 médio estilo storytelling)\n- 3 títulos fortes para o botão Saiba mais."
+      },
+      {
+        id: "p-conc-mecanismo",
+        cat: "Concorrentes",
+        badge: "Concorrentes",
+        titulo: "7. Mapear ofertas e mecanismos vencedores dos concorrentes",
+        quando: "Para descobrir o que realmente está convertendo no seu nicho hoje.",
+        vars: [
+          { key: "NICHO", label: "Seu nicho / mercado", placeholder: "Ex.: clínicas de estética / SaaS para agências" },
+          { key: "CONCORRENTES", label: "3 a 5 concorrentes ou @perfis", placeholder: "Ex.: @perfil1, @perfil2, Empresa X" }
+        ],
+        template:
+          "Faça uma pesquisa profunda dos meus concorrentes em [NICHO], começando por: [CONCORRENTES] (e adicione outros nomes relevantes que encontrar).\n\nQuero que você analise e entregue em um documento estruturado:\n1. Qual o principal mecanismo de captação de cada um (comentário → DM, isca gratuita, aula, teste grátis, WhatsApp).\n2. Quais promessas, ganchos e formatos de anúncio eles mais repetem.\n3. O que todo mundo está falando igual (saturação) e 3 ângulos diferenciados que eu posso usar para me destacar."
+      },
+      {
+        id: "p-conc-matriz",
+        cat: "Concorrentes",
+        badge: "Concorrentes",
+        titulo: "8. Matriz interativa Palavra-Chave × Concorrente (Achar Gaps)",
+        quando: "Gera a tabela visual igual ao print do Módulo 4 para encontrar termos baratos.",
+        vars: [
+          { key: "EMPRESA", label: "Nome do seu negócio/produto", placeholder: "Ex.: Evoki" },
+          { key: "SEGMENTO", label: "O que você vende", placeholder: "Ex.: software de gestão para agências de marketing" },
+          { key: "CONCORRENTES", label: "Concorrentes conhecidos (opcional)", placeholder: "Ex.: Concorrente A, Concorrente B" }
+        ],
+        template:
+          "Mapeie os concorrentes diretos completos, diretos parciais e indiretos da [EMPRESA] ([SEGMENTO]). Inclua [CONCORRENTES] e busque outros relevantes do mercado brasileiro.\n\nMonte um relatório interativo com filtros (Tudo, Diretos completos, Diretos parciais, Indiretos, Cruzamento e Top 10 p/ atacar) contendo:\n- Uma tabela de cruzamento: Palavra-chave × Concorrente, marcando onde cada concorrente está forte, parcial ou ausente.\n- Uma coluna final da [EMPRESA] mostrando onde já estamos presentes e onde estamos zerados.\n- Destaque os 10 maiores gaps (alta intenção de compra + baixa disputa) para atacarmos primeiro."
+      },
+      {
+        id: "p-audit-diaria",
+        cat: "Auditoria",
+        badge: "Auditoria & Pixel",
+        titulo: "9. Auditoria diária de campanhas + conferência na fonte",
+        quando: "Para revisar gasto, CTR, CPC e conversões reais todo dia de manhã.",
+        vars: [
+          { key: "CONTA", label: "Conta de anúncios", placeholder: "Ex.: Conta Principal" },
+          { key: "PERIODO", label: "Período de análise", placeholder: "Ex.: últimas 24h e últimos 7 dias" },
+          { key: "META_CPA", label: "Meta de CPA / CPL", placeholder: "Ex.: lead até R$ 8 / compra até R$ 45" }
+        ],
+        template:
+          "Abra o Gerenciador de Anúncios da conta [CONTA] e audite todas as campanhas ativas no período de [PERIODO]. Minha meta é [META_CPA].\n\nMe entregue:\n1. Números reais conferidos direto na fonte (gasto, impressões, cliques no link, CTR, CPC, conversões e CPA).\n2. Quais anúncios devo PAUSAR hoje (e por quê), quais manter e quais têm espaço para escalar orçamento.\n3. Aponte qualquer anomalia ou inconsistência nos relatórios da Meta.\nNão altere nada ainda — apenas traga o diagnóstico e o plano de ação."
+      },
+      {
+        id: "p-audit-pixel",
+        cat: "Auditoria",
+        badge: "Auditoria & Pixel",
+        titulo: "10. Conferir Pixel, eventos de compra/lead e divergências",
+        quando: "Quando o Ads Manager mostra um número e seu checkout/CRM mostra outro.",
+        vars: [
+          { key: "PIXEL", label: "Nome do Pixel / Conjunto de dados", placeholder: "Ex.: Pixel Principal Site" },
+          { key: "EVENTO", label: "Evento que quer conferir", placeholder: "Ex.: Purchase / Lead / InitiateCheckout" },
+          { key: "CAMPANHA", label: "Nome da campanha", placeholder: "Ex.: [VENDAS] Produto X" }
+        ],
+        template:
+          "Use o Browser integrado para conferir dois lugares na fonte:\n1. No Gerenciador de Anúncios, verifique os números da campanha '[CAMPANHA]'.\n2. No Gerenciador de Eventos, abra o conjunto de dados '[PIXEL]' e verifique se os eventos de '[EVENTO]' estão chegando corretamente (navegador + servidor/API de Conversões) e sem duplicidade.\n\nCruze os dois dados e me diga exatamente se o problema é rastreamento, atraso de atribuição ou erro de relatório."
+      }
+    ];
+
+    let activePromptCat = "Todos";
+    const promptState = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildPromptPlain(prompt) {
+      const vals = promptState[prompt.id] || {};
+      return prompt.template.replace(/\[([A-Z0-9_]+)\]/g, (match, key) => {
+        const v = (vals[key] || "").trim();
+        return v ? v : match;
+      });
+    }
+
+    function buildPromptHtml(prompt) {
+      const vals = promptState[prompt.id] || {};
+      const escaped = escapeHtml(prompt.template);
+      return escaped.replace(/\[([A-Z0-9_]+)\]/g, (match, key) => {
+        const v = (vals[key] || "").trim();
+        if (v) {
+          return `<span class="var-highlight filled">${escapeHtml(v)}</span>`;
+        }
+        return `<span class="var-highlight">${match}</span>`;
+      });
+    }
+
+    function renderPrompts() {
+      const container = document.getElementById("promptsContainer");
+      container.innerHTML = PROMPTS.map((p) => {
+        const isHidden = activePromptCat !== "Todos" && p.cat !== activePromptCat;
+        const vals = promptState[p.id] || {};
+        const fieldsHtml = p.vars
+          .map(
+            (v) => `
+              <div class="var-field">
+                <label for="${p.id}-${v.key}">${escapeHtml(v.label)}</label>
+                <input
+                  id="${p.id}-${v.key}"
+                  type="text"
+                  data-pid="${p.id}"
+                  data-key="${v.key}"
+                  value="${escapeHtml(vals[v.key] || "")}"
+                  placeholder="${escapeHtml(v.placeholder)}"
+                />
+              </div>
+            `
+          )
+          .join("");
+
+        return `
+          <article class="prompt-card${isHidden ? " hidden" : ""}" data-pcat="${p.cat}">
+            <div class="prompt-head">
+              <div>
+                <div style="margin-bottom: 6px;"><span class="tag">${escapeHtml(p.badge)}</span></div>
+                <div class="prompt-title">${escapeHtml(p.titulo)}</div>
+                <div class="prompt-when">${escapeHtml(p.quando)}</div>
+              </div>
+              <div class="prompt-actions">
+                <button type="button" class="btn-ghost" style="padding: 6px 12px; font-size: 12px;" onclick="resetPrompt('${p.id}')">Limpar</button>
+                <button type="button" class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="copyPrompt('${p.id}', this)">Copiar prompt</button>
+              </div>
+            </div>
+            <div class="prompt-vars">${fieldsHtml}</div>
+            <div id="preview-${p.id}" class="prompt-preview">${buildPromptHtml(p)}</div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".var-field input").forEach((input) => {
+        input.addEventListener("input", (e) => {
+          const pid = e.target.dataset.pid;
+          const key = e.target.dataset.key;
+          if (!promptState[pid]) promptState[pid] = {};
+          promptState[pid][key] = e.target.value;
+          const prompt = PROMPTS.find((item) => item.id === pid);
+          if (prompt) {
+            const prev = document.getElementById(`preview-${pid}`);
+            if (prev) prev.innerHTML = buildPromptHtml(prompt);
+          }
+        });
+      });
+    }
+
+    function resetPrompt(pid) {
+      promptState[pid] = {};
+      const prompt = PROMPTS.find((item) => item.id === pid);
+      if (!prompt) return;
+      prompt.vars.forEach((v) => {
+        const el = document.getElementById(`${pid}-${v.key}`);
+        if (el) el.value = "";
+      });
+      const prev = document.getElementById(`preview-${pid}`);
+      if (prev) prev.innerHTML = buildPromptHtml(prompt);
+    }
+
+    function copyPrompt(pid, btn) {
+      const prompt = PROMPTS.find((item) => item.id === pid);
+      if (!prompt) return;
+      const text = buildPromptPlain(prompt);
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copiado ✓";
+        setTimeout(() => { btn.innerText = original; }, 1800);
+      });
+    }
+
+    document.querySelectorAll("[data-pcat]").forEach((btn) => {
+      if (btn.tagName !== "BUTTON") return;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("button[data-pcat]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePromptCat = btn.dataset.pcat;
+        document.querySelectorAll(".prompt-card").forEach((card) => {
+          const match = activePromptCat === "Todos" || card.dataset.pcat === activePromptCat;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    // Lightbox
+    function openLightbox(src, alt) {
+      const backdrop = document.getElementById("lightboxBackdrop");
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      img.alt = alt || "";
+      backdrop.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      const backdrop = document.getElementById("lightboxBackdrop");
+      backdrop.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("lightboxBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "lightboxBackdrop") closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    function baixarPdfGuia() {
+      requestGatedAccess({
+        conteudoId: "manual-muse",
+        conteudoTitulo: "Manual Completo da MUSE (Meta AI)",
+        acao: "baixar_pdf",
+        targetUrl: "../pdfs/Manual-MUSE.pdf",
+        newTab: true
+      });
+    }
+
+    renderPrompts();
+  </script>
+</body>
+</html>
