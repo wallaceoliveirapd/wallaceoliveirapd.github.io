@@ -13,7 +13,7 @@ const CONTEUDOS = [
       "Passo a passo visual com prints reais circulados da MUSE",
       "Como gerar vídeos do seu clone no chat (Parte 1 + Parte 2, sem legenda)",
       "Fluxo seguro para criar anúncios pausados e auditar Pixel na fonte",
-      "10 prompts prontos com lacunas interativas + PDF A4 para baixar"
+      "75 prompts prontos (entrevista + memória + Canva, IG, DM, Threads e Meta Ads) + PDF A4"
     ],
     guiaUrl: "guias/muse.html",
     pdfUrl: "pdfs/Manual-MUSE.pdf",

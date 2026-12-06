@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manual Completo da MUSE (Meta AI) — Guia Prático · @uolac1</title>
-  <meta name="description" content="Tutorial completo da MUSE (nova IA da Meta): como conectar Instagram e Meta Ads, gerar vídeos do seu clone, criar anúncios, analisar concorrentes e 10 prompts prontos com lacunas." />
+  <meta name="description" content="Tutorial completo da MUSE (nova IA da Meta): como conectar Instagram e Meta Ads, gerar vídeos do seu clone, criar anúncios, analisar concorrentes e biblioteca com 75 prompts prontos." />
   <meta property="og:title" content="Manual Completo da MUSE (Meta AI) — Guia Prático · @uolac1" />
-  <meta property="og:description" content="Tutorial completo da MUSE: conecte Instagram e Meta Ads, gere vídeos do seu clone no chat, crie anúncios pausados, analise concorrentes + 10 prompts prontos e PDF A4." />
+  <meta property="og:description" content="Tutorial completo da MUSE: conecte Instagram e Meta Ads, gere vídeos do seu clone no chat, crie anúncios pausados, analise concorrentes + 75 prompts prontos (entrevista + memória) e PDF A4." />
   <meta property="og:image" content="https://wallaceoliveirapd.github.io/img/muse/thumb-muse.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -58,7 +58,7 @@
       </p>
       <div class="card-actions" style="justify-content: center; margin-top: 24px;">
         <a href="#conectar" class="btn-primary">Começar do zero</a>
-        <a href="#prompts" class="btn-secondary">Ir para os 10 prompts</a>
+        <a href="#prompts" class="btn-secondary">Ir para os 75 prompts</a>
         <button type="button" class="btn-ghost" onclick="baixarPdfGuia()">Baixar PDF A4</button>
       </div>
       <div class="hero-cover">
@@ -421,28 +421,48 @@
 
     <hr class="divider" style="margin: 0;" />
 
-    <!-- MÓDULO 5: PROMPTS PRONTOS COM LACUNAS INTERATIVAS -->
+    <!-- MÓDULO 5: BIBLIOTECA COMPLETA DE 75 PROMPTS -->
     <section id="prompts" class="module-section stack-md">
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;">
-        <div>
-          <p class="section-eyebrow">Módulo 5 · Copiar e usar</p>
-          <h2 class="section-title">10 prompts prontos com lacunas</h2>
-        </div>
-
-        <div class="filters" role="tablist" aria-label="Filtrar prompts por categoria">
-          <button type="button" class="filter-btn active" data-pcat="Todos">Todos (10)</button>
-          <button type="button" class="filter-btn" data-pcat="Clone">Clone de Vídeo</button>
-          <button type="button" class="filter-btn" data-pcat="Anúncios">Anúncios</button>
-          <button type="button" class="filter-btn" data-pcat="Concorrentes">Concorrentes</button>
-          <button type="button" class="filter-btn" data-pcat="Auditoria">Auditoria &amp; Pixel</button>
-        </div>
+      <div>
+        <p class="section-eyebrow">Módulo 5 · Biblioteca completa</p>
+        <h2 class="section-title">75 prompts prontos para a MUSE</h2>
       </div>
 
-      <p style="font-size: 13.5px; color: var(--muted);">
-        Preencha os campos abaixo (eles atualizam o texto na hora) e clique em <strong>Copiar prompt</strong>. Se preferir, copie direto com as lacunas <code>[ASSIM]</code> e substitua dentro da MUSE.
-      </p>
+      <div class="callout-info">
+        <div class="callout-info-title"><span class="dot-accent"></span>Todos os 75 prompts usam Entrevista + Memória + Conectores Meta</div>
+        <p>
+          Você não precisa preencher nada complicado antes: basta <strong>copiar em 1 clique</strong> e colar na MUSE. Cada prompt já manda ela <strong>te entrevistar primeiro</strong> em um único bloco, <strong>salvar os dados da sua marca/conta na memória permanente</strong> e só publicar ou ligar verba depois da sua aprovação.
+        </p>
+      </div>
 
-      <div id="promptsContainer" class="stack-md"></div>
+      <!-- Busca + Expandir/Recolher -->
+      <div class="prompt-toolbar">
+        <div class="prompt-search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            id="promptSearchInput"
+            class="search-input"
+            type="search"
+            placeholder="Buscar prompt (ex.: Canva, UGC, Clone, Pixel, DM, Threads, Remarketing)..."
+            aria-label="Buscar prompts da MUSE"
+          />
+        </div>
+        <button type="button" id="toggleAllPromptsBtn" class="btn-secondary" style="padding: 8px 14px; font-size: 12.5px;" onclick="toggleAllPrompts()">Expandir todos</button>
+      </div>
+
+      <!-- Abas por categoria -->
+      <div id="promptCategoryFilters" class="filters" role="tablist" aria-label="Filtrar prompts por categoria"></div>
+
+      <!-- Filtro rápido por conector -->
+      <div id="promptConnectorFilters" class="connector-bar" aria-label="Filtrar por conector da Meta"></div>
+
+      <!-- Contador -->
+      <div class="prompt-stats-bar">
+        <span id="promptCountLabel">Mostrando 75 de 75 prompts</span>
+        <button type="button" id="clearPromptFiltersBtn" class="btn-ghost hidden" style="padding: 4px 10px; font-size: 12px;" onclick="clearPromptFilters()">Limpar filtros</button>
+      </div>
+
+      <div id="promptsContainer" class="stack-sm"></div>
     </section>
 
     <hr class="divider" style="margin: 0;" />
@@ -512,7 +532,7 @@
           <p class="section-eyebrow">Versão offline</p>
           <div class="promo-big">PDF A4</div>
           <p class="promo-text">
-            Leve o manual completo, todos os prints anotados e os 10 prompts com lacunas para consultar quando quiser.
+            Leve o manual completo, todos os prints anotados e os 75 prompts estruturados para consultar quando quiser.
           </p>
         </div>
         <div>
@@ -553,156 +573,16 @@
   </div>
 
   <script src="../lead-gate.js"></script>
+  <script src="muse-prompts.js"></script>
   <script>
-    const PROMPTS = [
-      {
-        id: "p-clone-anuncio",
-        cat: "Clone",
-        badge: "Clone de Vídeo",
-        titulo: "1. Vídeo de anúncio com seu clone (Parte 1 + Parte 2, sem legenda)",
-        quando: "Anexe sua foto ou vídeo curto no botão '+' antes de enviar este prompt.",
-        vars: [
-          { key: "PRODUTO", label: "Seu produto / serviço", placeholder: "Ex.: Evoki (sistema para agências)" },
-          { key: "DOR", label: "Principal dor do cliente", placeholder: "Ex.: perder horas aprovando posts no WhatsApp" },
-          { key: "VOZ", label: "Gênero e tom da voz", placeholder: "Ex.: voz masculina, natural e direta" },
-          { key: "CTA", label: "CTA do anúncio", placeholder: "Ex.: clicar em Saiba mais e testar grátis" }
-        ],
-        template:
-          "Use minha imagem/vídeo anexado para gerar um vídeo do meu clone apresentando [PRODUTO] para quem sofre com [DOR].\n\nRegras obrigatórias:\n- Fala em português do Brasil, [VOZ], ritmo conversacional olhando para a câmera.\n- SEM legenda embutida no vídeo.\n- CTA de anúncio: [CTA] — nada de falar 'comenta aqui'.\n- Divida em 2 clipes curtos mantendo o mesmo cenário e enquadramento:\n  • Parte 1: gancho forte nos 3 primeiros segundos + corpo explicando a solução.\n  • Parte 2: fechamento direto com o CTA."
-      },
-      {
-        id: "p-clone-reel",
-        cat: "Clone",
-        badge: "Clone de Vídeo",
-        titulo: "2. Reel orgânico de autoridade com seu clone",
-        quando: "Para gravar conteúdo educativo rápido sem montar câmera e iluminação.",
-        vars: [
-          { key: "TEMA", label: "Tema do vídeo", placeholder: "Ex.: 3 erros que queimam verba no Meta Ads" },
-          { key: "PUBLICO", label: "Público-alvo", placeholder: "Ex.: donos de negócios locais" },
-          { key: "PALAVRA", label: "Palavra-chave nos comentários", placeholder: "Ex.: QUERO" },
-          { key: "VOZ", label: "Estilo da voz", placeholder: "Ex.: voz masculina, energética e didática" }
-        ],
-        template:
-          "Crie um vídeo do meu clone usando a referência anexada sobre: [TEMA], falando diretamente com [PUBLICO].\n\nConfigurações:\n- Português do Brasil, [VOZ], postura natural como quem grava um Reel no celular.\n- SEM legendas na tela.\n- Estrutura: gancho polêmico ou curioso (3s) + 3 pontos rápidos e práticos + fechamento pedindo para comentar '[PALAVRA]' para receber o material no Direct.\n- Se o roteiro ficar longo, divida em Parte 1 (gancho + pontos) e Parte 2 (fechamento com CTA)."
-      },
-      {
-        id: "p-clone-hooks",
-        cat: "Clone",
-        badge: "Clone de Vídeo",
-        titulo: "3. Gerar 3 ganchos (hooks) diferentes para teste de criativo",
-        quando: "Para testar qual abertura segura mais retenção (Thumbstop) no Meta Ads.",
-        vars: [
-          { key: "PRODUTO", label: "Produto / oferta", placeholder: "Ex.: mentoria de tráfego pago" },
-          { key: "PROMESSA", label: "Benefício principal", placeholder: "Ex.: cortar o custo por lead pela metade" },
-          { key: "VOZ", label: "Voz do clone", placeholder: "Ex.: voz feminina firme e próxima" }
-        ],
-        template:
-          "Usando minha foto/vídeo anexado, gere 3 variações curtas de abertura (ganchos de 5 a 7 segundos cada) vendendo [PRODUTO] com foco em [PROMESSA].\n\n- Gancho A: focado na dor / erro caro.\n- Gancho B: focado em curiosidade / bastidor.\n- Gancho C: focado em resultado direto com número.\n\nRegras: português do Brasil, [VOZ], SEM legenda e mantendo o mesmo fundo para eu emendar cada gancho no mesmo corpo de vídeo."
-      },
-      {
-        id: "p-ads-campanha",
-        cat: "Anúncios",
-        badge: "Anúncios",
-        titulo: "4. Criar campanha completa PAUSADA no Gerenciador de Anúncios",
-        quando: "Para montar estrutura profissional do zero sem risco de ligar verba antes da hora.",
-        vars: [
-          { key: "CONTA", label: "Nome/ID da conta de anúncios", placeholder: "Ex.: Conta Principal — Minha Empresa" },
-          { key: "OBJETIVO", label: "Objetivo da campanha", placeholder: "Ex.: Vendas (conversão) / Leads / Mensagens" },
-          { key: "ORCAMENTO", label: "Orçamento diário", placeholder: "Ex.: R$ 50/dia" },
-          { key: "PUBLICO", label: "Público e região", placeholder: "Ex.: Brasil, 24 a 48 anos, interesse em marketing" },
-          { key: "URL", label: "Link de destino", placeholder: "Ex.: https://seusite.com.br/oferta" }
-        ],
-        template:
-          "Acesse minha conta de anúncios [CONTA] pelo Gerenciador de Negócios e monte uma nova campanha com objetivo de [OBJETIVO], orçamento diário de [ORCAMENTO] e público [PUBLICO], enviando tráfego para [URL].\n\nRegras obrigatórias:\n1. Crie tudo PAUSADO (campanha, conjuntos e anúncios) para eu aprovar antes de ligar.\n2. Separe 2 conjuntos de teste (1 aberto/Advantage+ e 1 segmentado) com nomenclatura limpa.\n3. Gere um documento .md com o resumo completo da estrutura, textos, títulos e configurações aplicadas para minha aprovação."
-      },
-      {
-        id: "p-ads-boost-reel",
-        cat: "Anúncios",
-        badge: "Anúncios",
-        titulo: "5. Escalar um Reel validado (Engajamento → Comentário → DM)",
-        quando: "Quando um Reel já performou bem no orgânico e você quer multiplicar comentários e DMs.",
-        vars: [
-          { key: "REEL_URL", label: "Link do Reel no Instagram", placeholder: "Ex.: https://www.instagram.com/reel/..." },
-          { key: "PALAVRA", label: "Palavra gatilho do Reel", placeholder: "Ex.: QUERO" },
-          { key: "ORCAMENTO", label: "Verba diária", placeholder: "Ex.: R$ 30/dia" },
-          { key: "NICHO", label: "Seu nicho", placeholder: "Ex.: inteligência artificial para negócios" }
-        ],
-        template:
-          "Quero impulsionar este Reel que já validou organicamente: [REEL_URL]. Ele usa o mecanismo de comentar '[PALAVRA]' para receber resposta no Direct.\n\nFaça o seguinte:\n1. Pesquise rapidamente o que os maiores perfis de [NICHO] estão fazendo nesse mesmo mecanismo de comentário → DM.\n2. Monte uma campanha de Engajamento no Gerenciador de Anúncios com verba de [ORCAMENTO], usando a publicação existente (para preservar curtidas e comentários).\n3. Deixe tudo PAUSADO para eu aprovar e me entregue o plano completo em um arquivo .md."
-      },
-      {
-        id: "p-ads-copies",
-        cat: "Anúncios",
-        badge: "Anúncios",
-        titulo: "6. Criar pacote de copies + roteiros + ângulos para teste A/B",
-        quando: "Antes de subir novos criativos, para ter variações de ângulo prontas.",
-        vars: [
-          { key: "PRODUTO", label: "Produto / serviço", placeholder: "Ex.: curso de automação com IA" },
-          { key: "PRECO", label: "Ticket / oferta", placeholder: "Ex.: R$ 297 ou 12x de R$ 29,70" },
-          { key: "OBJECOES", label: "Principais objeções", placeholder: "Ex.: falta de tempo e achar difícil" }
-        ],
-        template:
-          "Crie um pacote de criativos para Meta Ads vendendo [PRODUTO] (oferta: [PRECO]), quebrando as objeções: [OBJECOES].\n\nEntregue organizado em 3 ângulos distintos (Dor, Prova/Bastidor e Oferta Direta), contendo para cada ângulo:\n- 1 roteiro curto de vídeo (até 30s) dividido em Gancho, Corpo e CTA de anúncio\n- 2 textos principais (1 curto de até 3 linhas + 1 médio estilo storytelling)\n- 3 títulos fortes para o botão Saiba mais."
-      },
-      {
-        id: "p-conc-mecanismo",
-        cat: "Concorrentes",
-        badge: "Concorrentes",
-        titulo: "7. Mapear ofertas e mecanismos vencedores dos concorrentes",
-        quando: "Para descobrir o que realmente está convertendo no seu nicho hoje.",
-        vars: [
-          { key: "NICHO", label: "Seu nicho / mercado", placeholder: "Ex.: clínicas de estética / SaaS para agências" },
-          { key: "CONCORRENTES", label: "3 a 5 concorrentes ou @perfis", placeholder: "Ex.: @perfil1, @perfil2, Empresa X" }
-        ],
-        template:
-          "Faça uma pesquisa profunda dos meus concorrentes em [NICHO], começando por: [CONCORRENTES] (e adicione outros nomes relevantes que encontrar).\n\nQuero que você analise e entregue em um documento estruturado:\n1. Qual o principal mecanismo de captação de cada um (comentário → DM, isca gratuita, aula, teste grátis, WhatsApp).\n2. Quais promessas, ganchos e formatos de anúncio eles mais repetem.\n3. O que todo mundo está falando igual (saturação) e 3 ângulos diferenciados que eu posso usar para me destacar."
-      },
-      {
-        id: "p-conc-matriz",
-        cat: "Concorrentes",
-        badge: "Concorrentes",
-        titulo: "8. Matriz interativa Palavra-Chave × Concorrente (Achar Gaps)",
-        quando: "Gera a tabela visual igual ao print do Módulo 4 para encontrar termos baratos.",
-        vars: [
-          { key: "EMPRESA", label: "Nome do seu negócio/produto", placeholder: "Ex.: Evoki" },
-          { key: "SEGMENTO", label: "O que você vende", placeholder: "Ex.: software de gestão para agências de marketing" },
-          { key: "CONCORRENTES", label: "Concorrentes conhecidos (opcional)", placeholder: "Ex.: Concorrente A, Concorrente B" }
-        ],
-        template:
-          "Mapeie os concorrentes diretos completos, diretos parciais e indiretos da [EMPRESA] ([SEGMENTO]). Inclua [CONCORRENTES] e busque outros relevantes do mercado brasileiro.\n\nMonte um relatório interativo com filtros (Tudo, Diretos completos, Diretos parciais, Indiretos, Cruzamento e Top 10 p/ atacar) contendo:\n- Uma tabela de cruzamento: Palavra-chave × Concorrente, marcando onde cada concorrente está forte, parcial ou ausente.\n- Uma coluna final da [EMPRESA] mostrando onde já estamos presentes e onde estamos zerados.\n- Destaque os 10 maiores gaps (alta intenção de compra + baixa disputa) para atacarmos primeiro."
-      },
-      {
-        id: "p-audit-diaria",
-        cat: "Auditoria",
-        badge: "Auditoria & Pixel",
-        titulo: "9. Auditoria diária de campanhas + conferência na fonte",
-        quando: "Para revisar gasto, CTR, CPC e conversões reais todo dia de manhã.",
-        vars: [
-          { key: "CONTA", label: "Conta de anúncios", placeholder: "Ex.: Conta Principal" },
-          { key: "PERIODO", label: "Período de análise", placeholder: "Ex.: últimas 24h e últimos 7 dias" },
-          { key: "META_CPA", label: "Meta de CPA / CPL", placeholder: "Ex.: lead até R$ 8 / compra até R$ 45" }
-        ],
-        template:
-          "Abra o Gerenciador de Anúncios da conta [CONTA] e audite todas as campanhas ativas no período de [PERIODO]. Minha meta é [META_CPA].\n\nMe entregue:\n1. Números reais conferidos direto na fonte (gasto, impressões, cliques no link, CTR, CPC, conversões e CPA).\n2. Quais anúncios devo PAUSAR hoje (e por quê), quais manter e quais têm espaço para escalar orçamento.\n3. Aponte qualquer anomalia ou inconsistência nos relatórios da Meta.\nNão altere nada ainda — apenas traga o diagnóstico e o plano de ação."
-      },
-      {
-        id: "p-audit-pixel",
-        cat: "Auditoria",
-        badge: "Auditoria & Pixel",
-        titulo: "10. Conferir Pixel, eventos de compra/lead e divergências",
-        quando: "Quando o Ads Manager mostra um número e seu checkout/CRM mostra outro.",
-        vars: [
-          { key: "PIXEL", label: "Nome do Pixel / Conjunto de dados", placeholder: "Ex.: Pixel Principal Site" },
-          { key: "EVENTO", label: "Evento que quer conferir", placeholder: "Ex.: Purchase / Lead / InitiateCheckout" },
-          { key: "CAMPANHA", label: "Nome da campanha", placeholder: "Ex.: [VENDAS] Produto X" }
-        ],
-        template:
-          "Use o Browser integrado para conferir dois lugares na fonte:\n1. No Gerenciador de Anúncios, verifique os números da campanha '[CAMPANHA]'.\n2. No Gerenciador de Eventos, abra o conjunto de dados '[PIXEL]' e verifique se os eventos de '[EVENTO]' estão chegando corretamente (navegador + servidor/API de Conversões) e sem duplicidade.\n\nCruze os dois dados e me diga exatamente se o problema é rastreamento, atraso de atribuição ou erro de relatório."
-      }
-    ];
+    const PROMPTS = typeof MUSE_PROMPTS !== "undefined" ? MUSE_PROMPTS : [];
+    const CATEGORIES = typeof MUSE_PROMPT_CATEGORIES !== "undefined" ? MUSE_PROMPT_CATEGORIES : [];
 
     let activePromptCat = "Todos";
-    const promptState = {};
+    let activeConnector = "Todos";
+    let promptSearch = "";
+    let allExpanded = false;
+    const expandedIds = new Set(["p01", "p13", "p42", "p70"]);
 
     function escapeHtml(str) {
       return String(str)
@@ -713,118 +593,172 @@
         .replace(/'/g, "&#39;");
     }
 
-    function buildPromptPlain(prompt) {
-      const vals = promptState[prompt.id] || {};
-      return prompt.template.replace(/\[([A-Z0-9_]+)\]/g, (match, key) => {
-        const v = (vals[key] || "").trim();
-        return v ? v : match;
+    function getAllConnectors() {
+      const counts = {};
+      PROMPTS.forEach((p) => {
+        (p.conectores || []).forEach((c) => {
+          counts[c] = (counts[c] || 0) + 1;
+        });
       });
+      return Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([name]) => name);
     }
 
-    function buildPromptHtml(prompt) {
-      const vals = promptState[prompt.id] || {};
-      const escaped = escapeHtml(prompt.template);
-      return escaped.replace(/\[([A-Z0-9_]+)\]/g, (match, key) => {
-        const v = (vals[key] || "").trim();
-        if (v) {
-          return `<span class="var-highlight filled">${escapeHtml(v)}</span>`;
-        }
-        return `<span class="var-highlight">${match}</span>`;
-      });
-    }
-
-    function renderPrompts() {
-      const container = document.getElementById("promptsContainer");
-      container.innerHTML = PROMPTS.map((p) => {
-        const isHidden = activePromptCat !== "Todos" && p.cat !== activePromptCat;
-        const vals = promptState[p.id] || {};
-        const fieldsHtml = p.vars
-          .map(
-            (v) => `
-              <div class="var-field">
-                <label for="${p.id}-${v.key}">${escapeHtml(v.label)}</label>
-                <input
-                  id="${p.id}-${v.key}"
-                  type="text"
-                  data-pid="${p.id}"
-                  data-key="${v.key}"
-                  value="${escapeHtml(vals[v.key] || "")}"
-                  placeholder="${escapeHtml(v.placeholder)}"
-                />
-              </div>
-            `
-          )
-          .join("");
-
-        return `
-          <article class="prompt-card${isHidden ? " hidden" : ""}" data-pcat="${p.cat}">
-            <div class="prompt-head">
-              <div>
-                <div style="margin-bottom: 6px;"><span class="tag">${escapeHtml(p.badge)}</span></div>
-                <div class="prompt-title">${escapeHtml(p.titulo)}</div>
-                <div class="prompt-when">${escapeHtml(p.quando)}</div>
-              </div>
-              <div class="prompt-actions">
-                <button type="button" class="btn-ghost" style="padding: 6px 12px; font-size: 12px;" onclick="resetPrompt('${p.id}')">Limpar</button>
-                <button type="button" class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="copyPrompt('${p.id}', this)">Copiar prompt</button>
-              </div>
-            </div>
-            <div class="prompt-vars">${fieldsHtml}</div>
-            <div id="preview-${p.id}" class="prompt-preview">${buildPromptHtml(p)}</div>
-          </article>
-        `;
+    function renderCategoryFilters() {
+      const wrap = document.getElementById("promptCategoryFilters");
+      if (!wrap) return;
+      wrap.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat.id === "Todos" ? PROMPTS.length : PROMPTS.filter((p) => p.cat === cat.id).length;
+        const isActive = activePromptCat === cat.id;
+        return `<button type="button" class="filter-btn${isActive ? " active" : ""}" data-pcat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)} (${count})</button>`;
       }).join("");
 
-      container.querySelectorAll(".var-field input").forEach((input) => {
-        input.addEventListener("input", (e) => {
-          const pid = e.target.dataset.pid;
-          const key = e.target.dataset.key;
-          if (!promptState[pid]) promptState[pid] = {};
-          promptState[pid][key] = e.target.value;
-          const prompt = PROMPTS.find((item) => item.id === pid);
-          if (prompt) {
-            const prev = document.getElementById(`preview-${pid}`);
-            if (prev) prev.innerHTML = buildPromptHtml(prompt);
-          }
+      wrap.querySelectorAll("button[data-pcat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePromptCat = btn.dataset.pcat;
+          renderCategoryFilters();
+          renderPrompts();
         });
       });
     }
 
-    function resetPrompt(pid) {
-      promptState[pid] = {};
-      const prompt = PROMPTS.find((item) => item.id === pid);
-      if (!prompt) return;
-      prompt.vars.forEach((v) => {
-        const el = document.getElementById(`${pid}-${v.key}`);
-        if (el) el.value = "";
+    function renderConnectorFilters() {
+      const wrap = document.getElementById("promptConnectorFilters");
+      if (!wrap) return;
+      const connectors = ["Todos", ...getAllConnectors()];
+      wrap.innerHTML =
+        `<span class="connector-label">Conector:</span>` +
+        connectors
+          .map((conn) => {
+            const isActive = activeConnector === conn;
+            const label = conn === "Todos" ? "Todos" : conn;
+            return `<button type="button" class="conn-filter-btn${isActive ? " active" : ""}" data-conn="${escapeHtml(conn)}">${escapeHtml(label)}</button>`;
+          })
+          .join("");
+
+      wrap.querySelectorAll("button[data-conn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeConnector = btn.dataset.conn;
+          renderConnectorFilters();
+          renderPrompts();
+        });
       });
-      const prev = document.getElementById(`preview-${pid}`);
-      if (prev) prev.innerHTML = buildPromptHtml(prompt);
+    }
+
+    function matchesFilters(p) {
+      const matchCat = activePromptCat === "Todos" || p.cat === activePromptCat;
+      const matchConn = activeConnector === "Todos" || (p.conectores || []).includes(activeConnector);
+      const q = promptSearch.trim().toLowerCase();
+      if (!q) return matchCat && matchConn;
+      const haystack = `${p.titulo} ${p.quando} ${p.cat} ${(p.conectores || []).join(" ")} ${p.texto}`.toLowerCase();
+      return matchCat && matchConn && haystack.includes(q);
+    }
+
+    function renderPrompts() {
+      const container = document.getElementById("promptsContainer");
+      const countLabel = document.getElementById("promptCountLabel");
+      const clearBtn = document.getElementById("clearPromptFiltersBtn");
+      if (!container) return;
+
+      const filtered = PROMPTS.filter(matchesFilters);
+      const hasFilters = activePromptCat !== "Todos" || activeConnector !== "Todos" || promptSearch.trim() !== "";
+
+      if (countLabel) {
+        countLabel.textContent = `Mostrando ${filtered.length} de ${PROMPTS.length} prompts`;
+      }
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !hasFilters);
+      }
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="prompt-empty">Nenhum prompt encontrado com esse filtro. Tente limpar a busca ou trocar de categoria.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((p) => {
+          const isOpen = allExpanded || expandedIds.has(p.id);
+          const numStr = `#${String(p.num).padStart(2, "0")}`;
+          const connBadges = (p.conectores || [])
+            .map((c) => `<span class="conn-badge">${escapeHtml(c)}</span>`)
+            .join("");
+
+          return `
+            <article class="prompt-card${isOpen ? "" : " is-collapsed"}" id="card-${p.id}" data-pcat="${escapeHtml(p.cat)}">
+              <div class="prompt-head">
+                <div style="min-width: 0; flex: 1 1 260px;">
+                  <div class="prompt-meta-row">
+                    <span class="prompt-num">${numStr}</span>
+                    <span class="tag">${escapeHtml(p.cat)}</span>
+                    ${connBadges}
+                  </div>
+                  <div class="prompt-title">${escapeHtml(p.titulo)}</div>
+                  <div class="prompt-when">${escapeHtml(p.quando)}</div>
+                </div>
+                <div class="prompt-actions">
+                  <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 12px;" onclick="copyPrompt('${p.id}', this)">Copiar prompt</button>
+                </div>
+              </div>
+              <div class="prompt-preview">${escapeHtml(p.texto)}</div>
+              <button type="button" class="prompt-toggle-btn" onclick="togglePrompt('${p.id}', this)">
+                ${isOpen ? "Recolher prompt ▴" : "Ver prompt completo ▾"}
+              </button>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function togglePrompt(pid, btn) {
+      const card = document.getElementById(`card-${pid}`);
+      if (!card) return;
+      const isCollapsed = card.classList.toggle("is-collapsed");
+      if (isCollapsed) {
+        expandedIds.delete(pid);
+        btn.textContent = "Ver prompt completo ▾";
+      } else {
+        expandedIds.add(pid);
+        btn.textContent = "Recolher prompt ▴";
+      }
+    }
+
+    function toggleAllPrompts() {
+      allExpanded = !allExpanded;
+      const btn = document.getElementById("toggleAllPromptsBtn");
+      if (btn) btn.textContent = allExpanded ? "Recolher todos" : "Expandir todos";
+      if (!allExpanded) expandedIds.clear();
+      renderPrompts();
+    }
+
+    function clearPromptFilters() {
+      activePromptCat = "Todos";
+      activeConnector = "Todos";
+      promptSearch = "";
+      const input = document.getElementById("promptSearchInput");
+      if (input) input.value = "";
+      renderCategoryFilters();
+      renderConnectorFilters();
+      renderPrompts();
     }
 
     function copyPrompt(pid, btn) {
       const prompt = PROMPTS.find((item) => item.id === pid);
       if (!prompt) return;
-      const text = buildPromptPlain(prompt);
-      navigator.clipboard.writeText(text).then(() => {
+      navigator.clipboard.writeText(prompt.texto).then(() => {
         const original = btn.innerText;
         btn.innerText = "Copiado ✓";
         setTimeout(() => { btn.innerText = original; }, 1800);
       });
     }
 
-    document.querySelectorAll("[data-pcat]").forEach((btn) => {
-      if (btn.tagName !== "BUTTON") return;
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("button[data-pcat]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activePromptCat = btn.dataset.pcat;
-        document.querySelectorAll(".prompt-card").forEach((card) => {
-          const match = activePromptCat === "Todos" || card.dataset.pcat === activePromptCat;
-          card.classList.toggle("hidden", !match);
-        });
+    const searchInput = document.getElementById("promptSearchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        promptSearch = e.target.value;
+        renderPrompts();
       });
-    });
+    }
 
     // Lightbox
     function openLightbox(src, alt) {
@@ -865,6 +799,8 @@
       });
     }
 
+    renderCategoryFilters();
+    renderConnectorFilters();
     renderPrompts();
     protectGuidePage(GUIA_META);
   </script>
