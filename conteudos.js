@@ -1,10 +1,28 @@
 // Adicione novos conteúdos aqui — cada objeto vira automaticamente um card no Hub.
 const CONTEUDOS = [
   {
+    id: "editor-de-video-ia",
+    categoria: "Guias",
+    badge: "Guia · Claude Code",
+    destaque: true,
+    data: "Dez 2026",
+    titulo: "Motor de Edição de Vídeo com IA (5 Prompts Completos)",
+    descricao:
+      "A versão completa dos prompts do vídeo: crie um motor profissional no Claude Code com CLAUDE.md, design.md, design.html, consistência visual, economia máxima de tokens e revisão automática.",
+    destaques: [
+      "Passo 1: Estrutura de pastas + CLAUDE.md com regras de economia de tokens",
+      "Passo 2: Instalação, teste e scripts locais para as 6 ferramentas/skills",
+      "Passo 3: Engenharia reversa de 3 referências gerando design.md + design.html",
+      "Passos 4 e 5: Motor de edição com storyboard + QA visual em contact sheet + PDF A4"
+    ],
+    guiaUrl: "guias/editor-de-video-ia.html",
+    pdfUrl: "pdfs/Motor-Editor-Video-IA.pdf"
+  },
+  {
     id: "manual-muse",
     categoria: "Guias",
     badge: "Guia · Meta AI",
-    destaque: true,
+    destaque: false,
     data: "Dez 2026",
     titulo: "Manual Completo da MUSE (Meta AI)",
     descricao:

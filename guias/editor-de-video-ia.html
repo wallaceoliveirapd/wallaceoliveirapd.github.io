@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor de Edição de Vídeo com IA (Claude Code) — Guia Completo · @uolac1</title>
+  <meta name="description" content="Os 5 prompts completos para transformar o Claude Code em um motor profissional de edição de vídeo com CLAUDE.md, design.md, design.html, economia máxima de tokens e revisão visual automática." />
+  <meta property="og:title" content="Motor de Edição de Vídeo com IA (Claude Code) — Guia Completo · @uolac1" />
+  <meta property="og:description" content="Crie seu motor de edição de vídeo com IA: estrutura de pastas + CLAUDE.md, 6 skills, design.md + design.html, edição com storyboard e revisão visual automática." />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .prompt-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .prompt-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .prompt-step-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .prompt-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-ring);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .prompt-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .folder-tree {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .explain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .explain-grid {
+        grid-template-columns: 1fr;
+      }
+      .prompt-step-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span>←</span>
+        <span class="dot-accent"></span>
+        <span>Hub @uolac1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#passo-1">Prompts</a>
+        <a href="#economia-tokens">Tokens</a>
+        <button type="button" class="nav-pill" style="background: transparent; cursor: pointer;" onclick="baixarPdfGuia()">Baixar PDF A4</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ÍNDICE RÁPIDO STICKY -->
+  <div class="module-nav-wrap" role="navigation" aria-label="Navegação pelos passos">
+    <div class="module-nav">
+      <a href="#passo-1" class="module-pill">1. Pastas + CLAUDE.md</a>
+      <a href="#passo-2" class="module-pill">2. Instalar Skills</a>
+      <a href="#passo-3" class="module-pill">3. design.md + HTML</a>
+      <a href="#passo-4" class="module-pill">4. Motor de Edição</a>
+      <a href="#passo-5" class="module-pill">5. Revisão Visual (QA)</a>
+      <a href="#economia-tokens" class="module-pill">Economia de Tokens</a>
+    </div>
+  </div>
+
+  <main class="container-narrow stack-lg">
+    <!-- HERO -->
+    <section class="hero" style="margin-bottom: 0;">
+      <div class="eyebrow-pill">
+        <span class="dot-accent"></span>
+        <span>Guia Completo · Motor de Edição com Claude Code</span>
+      </div>
+      <h1>
+        Seu motor de edição de vídeo com IA.<br />
+        <span>Consistente, automático e econômico em tokens.</span>
+      </h1>
+      <p>
+        No vídeo eu mostrei os prompts resumidos para caber na tela. Aqui está a <strong>versão completa e profissional</strong> de cada etapa — criando <code>CLAUDE.md</code>, <code>design.md</code>, <code>design.html</code>, pipeline local com cache e revisão visual automática.
+      </p>
+      <div class="card-actions" style="justify-content: center; margin-top: 24px;">
+        <a href="#passo-1" class="btn-primary">Ir para o Passo 1</a>
+        <a href="#passo-5" class="btn-secondary">Ver o Passo 5 (QA)</a>
+        <button type="button" class="btn-ghost" onclick="baixarPdfGuia()">Baixar PDF A4</button>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- VISÃO GERAL -->
+    <section class="stack-md">
+      <div>
+        <p class="section-eyebrow">Por que 1 prompt solto falha</p>
+        <h2 class="section-title">Como este motor funciona por baixo dos panos</h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        Quando você joga um vídeo no Claude e pede <em>"edita meu vídeo"</em>, ele improvisa cores, corta no ritmo errado, erra legenda e gasta uma fortuna de tokens tentando adivinhar o que você quer. Separando o sistema em <strong>5 prompts estruturados</strong>, o Claude vira um editor determinístico que segue suas regras sempre:
+      </p>
+
+      <div class="grid-2">
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">1. Memória fixa no <code>CLAUDE.md</code></div>
+          <p style="font-size: 13px; color: var(--muted);">
+            O Claude Code lê o <code>CLAUDE.md</code> automaticamente em toda sessão. Você define o fluxo, pastas e regras de economia de tokens <strong>uma única vez</strong>.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">2. Estilo blindado em <code>design.md</code> + <code>design.html</code></div>
+          <p style="font-size: 13px; color: var(--muted);">
+            A IA faz engenharia reversa de 3 vídeos que você ama e cria um guia técnico enxuto (<code>design.md</code>) para ela seguir e um painel visual (<code>design.html</code>) para você aprovar.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">3. Trabalho pesado 100% local (0 tokens)</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Corte de silêncio (&gt; 0,1s), normalização de áudio e transcrição palavra por palavra rodam localmente via <code>FFmpeg</code> e <code>Whisper</code>, salvos em cache.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">4. Revisão visual em grade (QA econômico)</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Em vez de enviar 30 prints pesados, o motor gera <em>contact sheets</em> com frames a cada 2 segundos para detectar texto cortado, sobreposição no rosto e erros de legenda.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout-info">
+        <div class="callout-info-title"><span class="dot-accent"></span>Onde colar estes prompts</div>
+        <p>
+          Use no <strong>Claude Code</strong> (terminal ou aba Code do app do Claude Desktop), porque ele consegue criar pastas, instalar ferramentas locais, rodar FFmpeg/Whisper/Remotion/HyperFrames e inspecionar os prints do vídeo renderizado. Execute os Passos <strong>1, 2 e 3 apenas uma vez</strong> para montar o motor; depois, para cada vídeo novo, você só usa os Passos <strong>4 e 5</strong>.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- PASSO 1 -->
+    <section id="passo-1" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 1 · Setup único</p>
+        <h2 class="section-title">Criar a estrutura de pastas + <code>CLAUDE.md</code></h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        Este primeiro prompt cria o seu estúdio organizado e escreve o arquivo <strong><code>CLAUDE.md</code></strong> na raiz do projeto. É esse arquivo que impede a IA de esquecer suas regras, gastar tokens relendo arquivos desnecessários ou improvisar caminhos errados.
+      </p>
+
+      <div class="explain-grid">
+        <div class="surface-box">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">O que ele cria</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            As 3 pastas principais do vídeo (<code>Bruto</code>, <code>Referência</code>, <code>Saída</code>) + 3 pastas internas de engenharia (<code>_ferramentas</code>, <code>_cache</code> e <code>_projetos</code>) para reaproveitar scripts e transcrições sem retrabalho.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Como economiza tokens</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            Grava no <code>CLAUDE.md</code> regras permanentes: nunca abrir binários/vídeos direto no contexto, cachear transcrições, pedir aprovação de storyboard antes de renderizar e fazer apenas edições cirúrgicas.
+          </p>
+        </div>
+      </div>
+
+      <div class="folder-tree">Editor de Vídeo/
+├── CLAUDE.md          ← Regras fixas do motor (lido automaticamente)
+├── design.md          ← Bíblia técnica de estilo para a IA (criado no Passo 3)
+├── design.html        ← Guia visual interativo para você ver (criado no Passo 3)
+├── Bruto/             ← Seus vídeos gravados sem edição
+├── Referência/        ← Vídeos de referência, B-rolls, imagens e músicas
+├── Saída/             ← Vídeos finais prontos para postar
+├── _ferramentas/      ← Scripts reutilizáveis (FFmpeg, Whisper, QA)
+├── _cache/            ← Transcrições JSON, áudios tratados e contact sheets
+└── _projetos/         ← Projetos editáveis de cada vídeo (Remotion/HyperFrames)</div>
+
+      <div class="prompt-step-card">
+        <div class="prompt-step-head">
+          <div class="prompt-step-meta">
+            <span class="prompt-tag">Prompt 1 de 5</span>
+            <strong style="font-size: 14px;">Arquitetura do Motor + CLAUDE.md</strong>
+          </div>
+          <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 12px;" onclick="copyPrompt('prompt-1', this)">Copiar prompt 1</button>
+        </div>
+        <div id="prompt-1" class="prompt-body">Quero que você seja meu engenheiro e editor de vídeo profissional operando neste computador.
+
+Vamos montar um motor de edição de vídeo reutilizável, focado em:
+(a) máxima consistência visual entre vídeos,
+(b) pipeline determinístico e reproduzível,
+(c) menor consumo possível de tokens em todas as sessões futuras.
+
+Execute estas tarefas agora:
+
+1. CRIE A ESTRUTURA DE PASTAS
+Crie a pasta principal "Editor de Vídeo" (no diretório atual, ou me pergunte se preferir outro local) e, dentro dela:
+- Bruto/        → onde vou colocar meus vídeos gravados sem edição.
+- Referência/   → onde ficam vídeos de referência de estilo, prints, B-rolls, logos e trilhas sonoras.
+- Saída/        → onde você vai exportar todos os vídeos finais renderizados.
+- _ferramentas/ → scripts locais reutilizáveis (corte de silêncio, transcrição, extração de frames e contact sheets).
+- _cache/       → arquivos intermediários por vídeo (transcrição word-level JSON, áudio normalizado, cortes, grades de QA) para nunca reprocessar o que já foi feito.
+- _projetos/    → pastas individuais de composição/render de cada vídeo (Remotion / HyperFrames).
+
+2. CRIE O ARQUIVO "Editor de Vídeo/CLAUDE.md"
+Escreva um CLAUDE.md objetivo, direto e enxuto (máximo ~140 linhas, sem enrolação) que você vai seguir obrigatoriamente em TODA sessão futura. Ele deve conter:
+- Mapa exato das pastas e convenção de nomes (ex.: slug-do-video em minúsculas sem acento).
+- Ordem obrigatória do pipeline de edição:
+  [1] Ingestão e inspeção técnica leve (ffprobe — nunca ler vídeo inteiro no contexto).
+  [2] Pré-processamento 100% local via script (corte de silêncios > 0,1s com respiro natural + normalização de áudio -14 LUFS + transcrição word-level com Whisper salva em _cache/).
+  [3] Leitura econômica de design.md + inventário da pasta Referência/.
+  [4] Storyboard enxuto em tabela para minha aprovação ANTES de codar ou renderizar qualquer frame.
+  [5] Composição e renderização determinística (1080x1920, 9:16, respeitando safe zones de Reels/TikTok).
+  [6] QA visual obrigatório via contact sheet (frames a cada 2s em grade) + correções cirúrgicas antes da entrega final.
+- Regras rígidas de ECONOMIA DE TOKENS:
+  • Nunca reler arquivos grandes ou listar pastas inteiras repetidamente; consultar apenas o necessário.
+  • Nunca recriar scripts do zero se já existir um utilitário pronto em _ferramentas/.
+  • Sempre checar _cache/&lt;slug&gt;/ antes de transcrever ou cortar novamente.
+  • Nunca renderizar o vídeo final sem minha aprovação do storyboard.
+  • No QA visual, gerar contact sheets leves (grade 3x3 ou 4x3 com timestamp em cada frame) em vez de abrir dezenas de imagens individuais; só abrir frame em alta resolução quando detectar um problema real.
+  • Ao corrigir erros, alterar apenas o trecho/componente quebrado (edição cirúrgica), nunca reescrever o projeto inteiro.
+- Regras rígidas de CONSISTÊNCIA:
+  • Tratar design.md como fonte única da verdade para cores, tipografia, animações, legendas, safe zones, ritmo e tom de voz.
+  • Nunca inventar novas fontes, cores ou estilos fora do design.md sem me perguntar antes.
+- Seção reservada "Ambiente e Ferramentas" (que preencheremos no Passo 2 com os caminhos validados de cada binário/skill).
+
+3. FINALIZAÇÃO
+Ao terminar, mostre a árvore de pastas criada e um resumo curto do CLAUDE.md para eu validar. Não instale nada ainda — faremos isso no próximo passo.</div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- PASSO 2 -->
+    <section id="passo-2" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 2 · Setup único</p>
+        <h2 class="section-title">Instalar, testar e registrar as 6 ferramentas/skills</h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        Aqui o Claude prepara todo o arsenal local do seu motor. Em vez de apenas baixar repositórios e torcer para funcionar, este prompt manda ele <strong>checar o que já existe</strong>, instalar o que falta, rodar um <strong>teste real em cada ferramenta</strong>, criar scripts reutilizáveis em <code>_ferramentas/</code> e salvar os caminhos exatos no <code>CLAUDE.md</code>.
+      </p>
+
+      <div class="surface-box list-divided">
+        <div>
+          <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 2px;">Remotion &amp; HyperFrames</div>
+          <p style="font-size: 12.5px; color: var(--muted);">Motores de vídeo em código (React / HTML) que permitem criar motion graphics, cards, animações tipográficas e legendas perfeitamente sincronizadas e determinísticas.</p>
+        </div>
+        <div>
+          <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 2px;">FFmpeg</div>
+          <p style="font-size: 12.5px; color: var(--muted);">Faz o trabalho bruto sem gastar 1 token: remove silêncios, nivela volume da voz, aplica ducking na música, extrai frames e monta as grades de revisão visual.</p>
+        </div>
+        <div>
+          <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 2px;">Whisper (whisper.cpp)</div>
+          <p style="font-size: 12.5px; color: var(--muted);">Transcreve seu áudio localmente (grátis e offline) com marcação exata de tempo por palavra para sincronizar legendas e cortes no milissegundo certo.</p>
+        </div>
+        <div>
+          <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 2px;">yt-dlp &amp; rea-video</div>
+          <p style="font-size: 12.5px; color: var(--muted);">O <code>yt-dlp</code> baixa seus vídeos de referência do Instagram/TikTok/YouTube; o <code>rea-video</code> disseca a edição desses vídeos para extrair o padrão de estilo no Passo 3.</p>
+        </div>
+      </div>
+
+      <div class="prompt-step-card">
+        <div class="prompt-step-head">
+          <div class="prompt-step-meta">
+            <span class="prompt-tag">Prompt 2 de 5</span>
+            <strong style="font-size: 14px;">Instalação, Diagnóstico e Scripts Locais</strong>
+          </div>
+          <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 12px;" onclick="copyPrompt('prompt-2', this)">Copiar prompt 2</button>
+        </div>
+        <div id="prompt-2" class="prompt-body">Agora vamos instalar, validar e conectar as 6 ferramentas/skills do nosso motor dentro do projeto "Editor de Vídeo":
+
+1. Remotion:    https://github.com/remotion-dev/remotion
+2. HyperFrames: https://github.com/heygen-com/hyperframes
+3. FFmpeg:      https://github.com/FFmpeg/FFmpeg (instale o binário otimizado do sistema, ex.: Homebrew/apt/winget, não precisa compilar do zero se já houver pacote oficial)
+4. Whisper:     https://github.com/ggml-org/whisper.cpp (instale com suporte a aceleração local do meu computador + baixe um modelo rápido e preciso em português, como medium ou large-v3-turbo, conforme minha RAM)
+5. yt-dlp:      https://github.com/yt-dlp/yt-dlp
+6. rea-video:   https://github.com/JuneYaooo/rea-video
+
+Regras de execução:
+- Primeiro detecte meu sistema operacional, arquitetura (Apple Silicon / Intel / Linux / Windows) e verifique quais dessas ferramentas já estão instaladas para não duplicar nada.
+- Instale cada ferramenta faltante de forma limpa e isolada quando necessário (ex.: Node/npm ou venv para Python).
+- Teste CADA UMA das 6 com um comando real de verificação (versão, help ou teste mínimo) — nunca assuma que funcionou sem ver a saída.
+- Crie em "Editor de Vídeo/_ferramentas/" 3 scripts utilitários reutilizáveis e documentados (para economizarmos tokens nas próximas edições):
+  1) `preprocessar.sh` (ou `.py`): recebe um vídeo de `Bruto/`, mede metadados com ffprobe, corta pausas maiores que 0,1s preservando respiro natural (sem engolir início/fim de palavras), normaliza o áudio em -14 LUFS e salva a versão cortada + transcrição word-level JSON do Whisper em `_cache/&lt;slug&gt;/`.
+  2) `gerar_contact_sheet.sh` (ou `.py`): recebe um vídeo renderizado, extrai 1 frame a cada 2 segundos com o timestamp (MM:SS) impresso no canto superior e monta grades compactas (3x3, largura controlada) em `_cache/&lt;slug&gt;/qa/`.
+  3) `baixar_referencia.sh`: baixa links via `yt-dlp` direto para `Referência/` em MP4 compatível.
+- Atualize a seção "Ambiente e Ferramentas" do `CLAUDE.md` com os caminhos exatos dos binários, modelo do Whisper escolhido e como chamar os 3 scripts de `_ferramentas/`.
+
+Ao terminar, me entregue uma tabela de status com: Ferramenta | Status (OK/Erro) | Versão/Caminho | Observação. Se alguma exigir permissão ou login, me avise exatamente o que fazer.</div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- PASSO 3 -->
+    <section id="passo-3" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 3 · Setup de estilo</p>
+        <h2 class="section-title">Ensinar seu estilo: gerar <code>design.md</code> e <code>design.html</code></h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        Este é o segredo da consistência visual. Você escolhe <strong>3 vídeos de referência</strong> cujo estilo de edição você admira (do Instagram, TikTok ou YouTube — ou arquivos que você já colocou em <code>Referência/</code>). O Claude baixa os 3, analisa com a skill <code>rea-video</code> e transforma os padrões encontrados em <strong>dois arquivos complementares</strong>:
+      </p>
+
+      <div class="explain-grid">
+        <div class="surface-box">
+          <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 4px;"><code>design.md</code> (para a IA ler rápido)</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            Especificação técnica enxuta com tokens exatos: paleta HEX, fontes e pesos, estilo de legenda, tamanho e posição dentro da safe zone 9:16, ritmo de cortes, curvas de animação, SFX e tom de voz. Gasta quase zero tokens para ler em cada edição.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 4px;"><code>design.html</code> (para você ver no navegador)</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            Página visual limpa — igual ao painel <em>"Meu design"</em> mostrado no vídeo — exibindo swatches de cores, tipografia real, preview vivo das animações de texto, formas/pílulas, safe zones e tom de voz para você aprovar antes de editar.
+          </p>
+        </div>
+      </div>
+
+      <div class="prompt-step-card">
+        <div class="prompt-step-head">
+          <div class="prompt-step-meta">
+            <span class="prompt-tag">Prompt 3 de 5</span>
+            <strong style="font-size: 14px;">Engenharia Reversa → design.md + design.html</strong>
+          </div>
+          <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 12px;" onclick="copyPrompt('prompt-3', this)">Copiar prompt 3</button>
+        </div>
+        <div id="prompt-3" class="prompt-body">Quero que você aprenda o meu estilo oficial de edição analisando estes 3 vídeos de referência:
+
+- Referência 1: [COLE_O_LINK_1_AQUI]
+- Referência 2: [COLE_O_LINK_2_AQUI]
+- Referência 3: [COLE_O_LINK_3_AQUI]
+(Obs.: se eu já tiver colocado arquivos MP4 diretamente na pasta Referência/, use-os no lugar dos links.)
+
+Siga exatamente estas etapas:
+
+1. DOWNLOAD E ANÁLISE ESTRUTURAL
+- Baixe cada vídeo para "Editor de Vídeo/Referência/estilo/" usando `yt-dlp` (via nosso script em `_ferramentas/`).
+- Use a skill `rea-video` (e análise de frames/áudio local quando necessário) para mapear o que os 3 vídeos têm em comum:
+  • Paleta de cores (cor primária de destaque, fundo, texto principal, texto secundário, badges/pílulas, sombras).
+  • Tipografia (família ou equivalente gratuita/instalável, pesos, tamanhos relativos, caixa alta vs. mista, espaçamento).
+  • Estilo de legendas (quantas palavras por bloco, destaque na palavra falada, posição Y exata, fundo/borda/sombra, nunca cobrir rosto).
+  • Ritmo e câmera (frequência de cortes, punch-in/zoom de ênfase, respiro entre frases, transições).
+  • Motion graphics e elementos gráficos (cards, setas, caixas de código/prompt, ícones, pílulas, checklists, curvas de easing).
+  • Áudio e SFX (tipo de trilha, nível de volume relativo à voz, efeitos sonoros em transições/pop-ups).
+  • Tom de voz e narrativa visual (como o gancho nos 3 primeiros segundos aparece na tela).
+
+2. CRIE O ARQUIVO "Editor de Vídeo/design.md"
+Escreva um guia técnico enxuto (máximo ~180 linhas) otimizado para consumo mínimo de tokens, contendo:
+- Tokens exatos (HEX, fontes, tamanhos em px para canvas 1080x1920, raios de borda, sombras).
+- Mapa de Safe Zones para Reels/TikTok (margens obrigatórias: topo >= 220px, base >= 340px, lateral direita >= 150px para não bater nos ícones do app, e zona proibida sobre o rosto).
+- Catálogo fechado de 5 a 8 componentes reutilizáveis (ex.: Título de Gancho, Legenda Dinâmica, Card de Passo, Pílula de Destaque, Simulador de Prompt, Tela Dividida).
+- Regras de ritmo, animação (durações em ms e easing) e áudio (voz -14 LUFS, trilha -28 a -32 LUFS com ducking, SFX sutis).
+- Checklist de "o que NUNCA fazer" para manter a identidade limpa.
+
+3. CRIE O ARQUIVO "Editor de Vídeo/design.html"
+Gere uma página HTML autocontida (HTML + CSS + JS inline, sem depender de servidor) limpa e elegante para eu abrir no navegador e validar visualmente o sistema de design, mostrando:
+- Título "Meu Design — Sistema Visual de Edição".
+- Swatches clicáveis com código HEX de todas as cores.
+- Amostras reais das fontes e hierarquia (Gancho, Subtítulo, Legenda, Badge).
+- Preview animado em loop das animações de texto e entrada de elementos.
+- Biblioteca visual das formas, pílulas, ícones e cards.
+- Mockup 9:16 mostrando visualmente as Safe Zones do Instagram Reels.
+- Bloco de Tom de Voz e Ritmo de Edição.
+
+4. REGISTRE NO CLAUDE.md
+Confirme no `CLAUDE.md` que `design.md` é a fonte obrigatória de estilo para toda edição futura. Ao terminar, abra ou me informe o caminho do `design.html` para eu revisar e pedir ajustes antes de editar o primeiro vídeo.</div>
+      </div>
+
+      <div class="callout-info">
+        <div class="callout-info-title"><span class="dot-accent"></span>Dica de ouro antes de ir pro Passo 4</div>
+        <p>
+          Abra o <code>design.html</code> no navegador. Se quiser trocar uma cor de destaque, mudar a fonte ou ajustar o estilo da legenda, peça esse ajuste <strong>agora</strong> — o Claude atualiza o <code>design.md</code> e o <code>design.html</code> juntos e todos os seus próximos vídeos já nascem 100% no seu gosto.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- PASSO 4 -->
+    <section id="passo-4" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 4 · Uso diário (cada vídeo novo)</p>
+        <h2 class="section-title">Motor de Edição: do bruto ao Reels pronto</h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        Gravou o vídeo e jogou na pasta <code>Bruto/</code>? Agora você cola este prompt. Ele executa todo o pré-processamento localmente sem gastar tokens, monta um <strong>storyboard enxuto para você aprovar antes de renderizar</strong> e só depois compõe o vídeo completo respeitando o <code>design.md</code> e os arquivos extras que você colocou em <code>Referência/</code>.
+      </p>
+
+      <div class="explain-grid">
+        <div class="surface-box">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Por que pedir Storyboard antes?</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            Aprovar uma tabela de cenas em texto custa centavos de tokens e leva 30 segundos. Renderizar um vídeo inteiro para descobrir que um card entrou na hora errada custa tempo e tokens à toa.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Pasta Referência como B-roll</div>
+          <p style="font-size: 12.5px; color: var(--muted);">
+            Colocou prints, fotos, gravações de tela ou músicas específicas na pasta <code>Referência/</code>? O motor lista automaticamente esses arquivos e encaixa cada um no momento exato da sua fala.
+          </p>
+        </div>
+      </div>
+
+      <div class="prompt-step-card">
+        <div class="prompt-step-head">
+          <div class="prompt-step-meta">
+            <span class="prompt-tag">Prompt 4 de 5</span>
+            <strong style="font-size: 14px;">Edição Completa com Storyboard e Cache</strong>
+          </div>
+          <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 12px;" onclick="copyPrompt('prompt-4', this)">Copiar prompt 4</button>
+        </div>
+        <div id="prompt-4" class="prompt-body">Edite meu novo vídeo para Reels/TikTok seguindo rigorosamente o nosso `CLAUDE.md` e `design.md`:
+
+- Arquivo bruto: Bruto/[NOME_DO_ARQUIVO.mp4]
+- Tema / Objetivo do vídeo: [EX.: Explicar como criar um editor com IA em 4 passos]
+- CTA final desejado (opcional): [EX.: Comenta EDITA para receber os prompts]
+- Assets extras desta edição (opcional): use os arquivos relevantes que estiverem em `Referência/` (prints, gravações de tela, imagens, trilha sonora).
+
+Execute o pipeline nesta ordem exata (respeitando economia máxima de tokens):
+
+FASE 1 — PRÉ-PROCESSAMENTO LOCAL (SEM GASTAR TOKENS COM BINÁRIO)
+1. Rode nosso script em `_ferramentas/preprocessar` sobre o vídeo bruto (ou reutilize `_cache/&lt;slug&gt;/` se já existir):
+   - Corte todas as pausas maiores que 0,1 segundo, mantendo um respiro natural (fade curto de áudio entre cortes para evitar estalos e nunca cortar o início/fim de palavras).
+   - Remova erros de fala/repetições óbvias se houver (marque no log o que foi removido).
+   - Normalize a voz para -14 LUFS.
+   - Gere a transcrição word-level com Whisper salva em `_cache/&lt;slug&gt;/transcript.json` e corrija termos técnicos/nomes próprios antes de legendar.
+
+FASE 2 — STORYBOARD PARA APROVAÇÃO (PARE AQUI ANTES DE RENDERIZAR)
+2. Leia `design.md` e liste os arquivos disponíveis em `Referência/`.
+3. Monte um storyboard enxuto em tabela com as colunas:
+   `Tempo | Trecho da fala | Câmera/Zoom | Motion Graphic / Asset de Referência | Legenda/Destaque | SFX`
+   - Garanta um gancho visual forte nos primeiros 2 segundos.
+   - Alterne estímulos visuais a cada 2 a 4 segundos (sem poluir a tela e nunca tampando meu rosto).
+   - Respeite 100% as Safe Zones do Reels definidas no `design.md`.
+4. PARE e me mostre o storyboard + lista de assets escolhidos. Só avance para a Fase 3 depois do meu "aprovado" (ou após aplicar meus ajustes).
+
+FASE 3 — COMPOSIÇÃO E EXPORTAÇÃO
+5. Crie o projeto em `_projetos/&lt;slug&gt;/` usando o motor adequado (HyperFrames ou Remotion, reutilizando componentes do nosso design system).
+6. Adicione:
+   - Legendas sincronizadas palavra por palavra conforme `design.md`, revisadas ortograficamente em português do Brasil.
+   - Motion graphics, cards e inserções da pasta `Referência/` sincronizados com a fala.
+   - Trilha sonora com ducking automático sob a voz + SFX sutis nos pontos-chave.
+7. Exporte o vídeo final em 1080x1920 (H.264, 30 ou 60fps igual ao bruto, AAC 192kbps) em:
+   `Saída/&lt;slug&gt;-v1.mp4`
+
+Ao terminar a renderização, me avise o caminho do arquivo e a duração final para rodarmos o Passo 5 (Revisão Visual).</div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- PASSO 5 -->
+    <section id="passo-5" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Passo 5 · O mais importante</p>
+        <h2 class="section-title">Revisão Visual Automática (QA) + Antes e Depois</h2>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        É este passo que separa o vídeo amador do vídeo pronto para postar. A IA <strong>assiste visualmente</strong> ao próprio vídeo que renderizou — mas de forma inteligente para não estourar tokens: primeiro gera <strong>contact sheets (grades)</strong> com frames a cada 2 segundos, audita 6 critérios de qualidade, faz correções cirúrgicas apenas nos trechos com erro e entrega o comparativo <strong>Antes × Depois</strong>.
+      </p>
+
+      <div class="warn-box stack-sm">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="warn-badge">!</span>
+          <strong style="font-size: 14px; color: var(--warn-title);">Por que usar Contact Sheet em vez de 30 prints soltos?</strong>
+        </div>
+        <p style="font-size: 13px; color: var(--warn-ink); line-height: 1.55;">
+          Um vídeo de 60 segundos gera 30 prints (1 a cada 2s). Abrir 30 imagens separadas em alta resolução consome uma fatia enorme de tokens de visão. Agrupando em 3 ou 4 grades 3×3 (<code>contact sheets</code>) com o timestamp gravado em cada quadro, o Claude enxerga o vídeo inteiro gastando <strong>até 80% menos tokens</strong> — e só abre em zoom o frame exato onde encontrar um erro.
+        </p>
+      </div>
+
+      <div class="prompt-step-card">
+        <div class="prompt-step-head">
+          <div class="prompt-step-meta">
+            <span class="prompt-tag">Prompt 5 de 5</span>
+            <strong style="font-size: 14px;">Auditoria Visual, Correção Cirúrgica e Antes × Depois</strong>
+          </div>
+          <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 12px;" onclick="copyPrompt('prompt-5', this)">Copiar prompt 5</button>
+        </div>
+        <div id="prompt-5" class="prompt-body">Faça a revisão visual e técnica completa do vídeo editado antes de eu postar:
+
+- Vídeo para revisar: Saída/[NOME_DO_VIDEO-v1.mp4]
+
+Execute o protocolo de QA nesta ordem:
+
+1. CAPTURA ECONÔMICA DE FRAMES
+- Rode `_ferramentas/gerar_contact_sheet` para extrair 1 frame a cada 2 segundos do vídeo com o timestamp (MM:SS) impresso em cada quadro, agrupando em contact sheets (grades 3x3) salvas em `_cache/&lt;slug&gt;/qa/antes/`.
+- Inspecione todas as grades (e abra em resolução completa APENAS os timestamps suspeitos para economizar tokens).
+
+2. AUDITORIA RIGOROSA (6 CRITÉRIOS)
+Procure e liste com timestamp exato qualquer ocorrência de:
+  [A] Texto, card ou gráfico cortado nas bordas ou invadindo as Safe Zones do Instagram Reels (topo, rodapé ou coluna de ícones na direita).
+  [B] Texto, legenda ou elemento gráfico em cima do meu rosto/olhos.
+  [C] Erro de ortografia, acentuação, pontuação, quebra de linha estranha ou palavra errada nas legendas (cruze também com o `transcript.json`).
+  [D] Problemas de ritmo ou frame (tela preta acidental, frame congelado, transição quebrada, silêncio sobrando ou corte comendo palavra).
+  [E] Quebra de consistência com o `design.md` (cor errada, fonte diferente, baixo contraste, alinhamento torto).
+  [F] Áudio desbalanceado (música competindo com a voz ou estalo em corte).
+
+3. RELATÓRIO E CORREÇÃO CIRÚRGICA
+- Me apresente primeiro a lista objetiva de problemas encontrados (Timestamp | Critério | O que está errado | Correção exata).
+- Aplique APENAS correções cirúrgicas nos trechos/componentes afetados dentro de `_projetos/&lt;slug&gt;/` (reaproveitando o cache de corte e transcrição, sem refazer o que já estava perfeito).
+- Re-renderize a versão corrigida como `Saída/&lt;slug&gt;-final.mp4`.
+
+4. PROVA DO ANTES E DEPOIS
+- Extraia os frames exatos dos timestamps que foram corrigidos em `_cache/&lt;slug&gt;/qa/depois/`.
+- Gere uma imagem comparativa lado a lado (Antes × Depois) de cada ponto corrigido e me mostre o resumo final confirmando que todos os 6 critérios passaram (0 erros críticos).
+
+Se o vídeo já estiver 100% aprovado na primeira passada, me avise claramente e não re-renderize sem necessidade.</div>
+      </div>
+    </section>
+
+    <hr class="divider" style="margin: 0;" />
+
+    <!-- ECONOMIA DE TOKENS -->
+    <section id="economia-tokens" class="module-section stack-md">
+      <div>
+        <p class="section-eyebrow">Boas práticas</p>
+        <h2 class="section-title">4 hábitos para gastar o mínimo de tokens no dia a dia</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Use <code>/clear</code> entre vídeos diferentes</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Terminou e aprovou um vídeo? Dê <code>/clear</code> antes de começar o próximo. O Claude Code recarrega o <code>CLAUDE.md</code> limpo, sem carregar o histórico pesado da edição anterior.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Mantenha <code>CLAUDE.md</code> e <code>design.md</code> enxutos</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Esses dois arquivos são lidos com frequência. Quanto mais diretos (regras objetivas e tokens HEX, sem textos longos), menos tokens você paga em toda nova sessão.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Sempre revise o storyboard antes do render</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Ajustar uma linha na tabela do Passo 4 antes de gerar código economiza 1 render inteiro + 1 rodada extra de QA.
+          </p>
+        </div>
+        <div class="surface-box">
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Peça ajustes citando o timestamp</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Se quiser mudar algo depois do QA, diga <em>"em 00:18, sobe o card 60px"</em>. Com timestamp exato, a IA faz edição cirúrgica em 1 componente só.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA FINAL PDF -->
+      <div class="white-box" style="border-color: var(--accent-ring); text-align: center; padding: 28px 24px;">
+        <p class="section-eyebrow">Versão para salvar ou imprimir</p>
+        <h3 style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px;">Leve os 5 prompts completos em PDF A4</h3>
+        <p style="font-size: 13.5px; color: var(--muted); max-width: 500px; margin: 0 auto 18px;">
+          Baixe o guia completo formatado em A4 com todas as explicações, estrutura de pastas, os 5 prompts completos e o checklist de economia de tokens.
+        </p>
+        <div class="card-actions" style="justify-content: center; margin-top: 0;">
+          <button type="button" class="btn-primary" onclick="baixarPdfGuia()">Baixar PDF A4 completo</button>
+          <a href="../index.html" class="btn-secondary">Ver outros guias no Hub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <span>© 2026 @uolac1 · Motor de Edição de Vídeo com IA</span>
+      <div style="display: flex; gap: 18px;">
+        <a href="../index.html">Voltar ao Hub</a>
+        <a href="https://github.com/wallaceoliveirapd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://instagram.com/uolac1" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../lead-gate.js"></script>
+  <script>
+    function copyPrompt(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copiado ✓";
+        setTimeout(() => { btn.innerText = original; }, 1800);
+      });
+    }
+
+    const GUIA_META = {
+      conteudoId: "editor-de-video-ia",
+      conteudoTitulo: "Motor de Edição de Vídeo com IA (Claude Code)"
+    };
+
+    function baixarPdfGuia() {
+      requestGatedAccess({
+        conteudoId: GUIA_META.conteudoId,
+        conteudoTitulo: GUIA_META.conteudoTitulo,
+        acao: "baixar_pdf",
+        targetUrl: "../pdfs/Motor-Editor-Video-IA.pdf",
+        newTab: true
+      });
+    }
+
+    // Highlight ativo no menu sticky durante a rolagem
+    const navPills = document.querySelectorAll(".module-pill");
+    const sections = Array.from(navPills)
+      .map((pill) => document.querySelector(pill.getAttribute("href")))
+      .filter(Boolean);
+
+    function updateActivePill() {
+      const scrollPos = window.scrollY + 150;
+      let currentId = sections[0]?.id || "";
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) currentId = sec.id;
+      }
+      navPills.forEach((pill) => {
+        pill.classList.toggle("active", pill.getAttribute("href") === `#${currentId}`);
+      });
+    }
+    window.addEventListener("scroll", updateActivePill, { passive: true });
+    updateActivePill();
+
+    // Protege acesso direto com o formulário de lead gate
+    protectGuidePage(GUIA_META);
+  </script>
+</body>
+</html>
